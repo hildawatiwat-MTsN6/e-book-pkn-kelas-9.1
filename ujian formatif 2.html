@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 2: Hak dan Kewajiban Warga Negara | PKn Kelas 9</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        .top-bar {
+            background: rgba(255,255,255,0.98);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .top-bar .brand {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+        .top-bar nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .top-bar nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .top-bar nav a:hover { color: #764ba2; }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+        
+        .chapter-hero {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .chapter-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+        }
+        .chapter-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.4rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .chapter-hero h1 {
+            color: #2d3748;
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        .chapter-hero .tagline {
+            color: #718096;
+            font-size: 1.1rem;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .chapter-hero .author {
+            margin-top: 1.5rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .content-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .content-box h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .content-box h3 {
+            color: #764ba2;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.3rem;
+        }
+        .content-box p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        .content-box ul, .content-box ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        .content-box li { margin-bottom: 0.5rem; }
+        
+        .quote-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-left: 5px solid #667eea;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        .quote-box .source {
+            display: block;
+            margin-top: 0.8rem;
+            font-weight: bold;
+            color: #667eea;
+            font-style: normal;
+            text-align: right;
+        }
+        
+        .highlight-box {
+            background: #fff9e6;
+            border-left: 5px solid #ffc107;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+        .highlight-box strong { color: #667eea; }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .info-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid #667eea;
+            transition: transform 0.3s;
+        }
+        .info-card:hover { transform: translateY(-3px); }
+        .info-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .info-card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .law-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .law-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        .law-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .law-table tr:hover { background: #f7fafc; }
+        
+        .case-study {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            border: 2px dashed #667eea;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+        }
+        .case-study h4 {
+            color: #667eea;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .formative-test {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .formative-test h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .question {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+        .options { margin-left: 2rem; }
+        .option {
+            margin-bottom: 0.8rem;
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .option:hover { background: #e9ecef; }
+        .option input[type="radio"] { margin-right: 0.5rem; }
+        .option label { cursor: pointer; }
+        
+        .btn-check {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: block;
+            margin: 2rem auto 0;
+        }
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        .result.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .result.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #e7f3ff;
+            border-radius: 5px;
+            display: none;
+            font-size: 0.95rem;
+        }
+        
+        .progress-bar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .progress-text {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+        .progress-fill {
+            height: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            color: #667eea;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 600;
+            border: 2px solid #667eea;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+        }
+        
+        footer {
+            background: rgba(0,0,0,0.3);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 1.6rem; }
+            .content-box { padding: 1.5rem; }
+            .top-bar { padding: 0.8rem 1rem; }
+            .options { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="brand">📚 PKn Kelas 9 · Bab 2</div>
+        <nav>
+            <a href="index.html">🏠 Beranda</a>
+            <a href="#materi">📖 Materi</a>
+            <a href="#uji-formatif">📝 Uji Formatif</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="chapter-hero">
+            <div class="chapter-badge">BAB 2 · KEWARGANEGARAAN</div>
+            <h1>Hak dan Kewajiban Warga Negara</h1>
+            <p class="tagline">
+                Menjelajahi keseimbangan antara hak yang harus diperoleh dan kewajiban yang harus dilaksanakan sebagai warga negara — mewujudkan keadilan dan tanggung jawab dalam masyarakat demokratis.
+            </p>
+            <p class="author">Hildawati, S.Pd · MTsN 6 Agam</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-text">Progres Pembelajaran Bab 2</div>
+            <div class="progress-fill" id="progressBar" style="width: 0%">0%</div>
+        </div>
+
+        <div id="materi" class="content-box">
+            <h2>📖 A. Pengertian Hak dan Kewajiban</h2>
+            
+            <p>
+                Dalam kehidupan bernegara, setiap warga negara memiliki <strong>hak</strong> dan <strong>kewajiban</strong> yang saling berkaitan. Pemahaman yang baik tentang kedua konsep ini merupakan fondasi penting bagi terciptanya masyarakat yang adil, demokratis, dan beradab.
+            </p>
+
+            <h3>1. Pengertian Hak</h3>
+            <p>
+                <strong>Hak</strong> adalah segala sesuatu yang menjadi milik atau kekuasaan seseorang yang penggunaannya dijamin oleh negara. Hak merupakan sesuatu yang <em>harus diperoleh</em> atau <em>diterima</em> oleh seseorang sebagai warga negara.
+            </p>
+            <p>
+                Menurut <strong>Prof. Dr. Notonagoro</strong>, hak adalah kuasa untuk menerima atau melakukan sesuatu yang semestinya diterima atau dilakukan melulu oleh pihak tertentu dan tidak dapat oleh pihak lain manapun juga yang pada prinsipnya dapat dituntut secara paksa olehnya.
+            </p>
+
+            <h3>2. Pengertian Kewajiban</h3>
+            <p>
+                <strong>Kewajiban</strong> adalah segala sesuatu yang dianggap wajib atau harus dilakukan oleh seseorang sebagai warga negara. Kewajiban merupakan beban atau tanggung jawab yang <em>harus dilaksanakan</em> dengan kesadaran dan penuh tanggung jawab.
+            </p>
+            <p>
+                Menurut <strong>Prof. Dr. Soerjono Soekanto</strong>, kewajiban adalah sesuatu yang harus dilakukan atau dilaksanakan oleh setiap orang sebagai pemegang hak.
+            </p>
+
+            <div class="highlight-box">
+                <strong>💡 Hubungan Hak dan Kewajiban:</strong><br>
+                Hak dan kewajiban merupakan dua sisi mata uang yang tidak dapat dipisahkan. Seseorang memperoleh hak karena telah memenuhi kewajiban. Sebaliknya, pelaksanaan kewajiban akan melahirkan hak. Tidak ada hak tanpa kewajiban, dan tidak ada kewajiban tanpa hak.
+            </div>
+
+            <h2>📜 B. Dasar Hukum Hak dan Kewajiban Warga Negara</h2>
+            
+            <p>
+                Hak dan kewajiban warga negara Indonesia diatur secara konstitusional dalam <strong>Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (UUD NRI 1945)</strong>. Berikut adalah pasal-pasal yang mengatur hak dan kewajiban warga negara:
+            </p>
+
+            <table class="law-table">
+                <thead>
+                    <tr>
+                        <th>Pasal</th>
+                        <th>Isi Pokok</th>
+                        <th>Jenis</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Pasal 26 ayat (1)</strong></td>
+                        <td>Yang menjadi warga negara adalah orang-orang bangsa Indonesia asli dan orang-orang bangsa lain yang disahkan dengan undang-undang sebagai warga negara</td>
+                        <td>Definisi WN</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pasal 27 ayat (1)</strong></td>
+                        <td>Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan</td>
+                        <td>Hak + Kewajiban</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pasal 27 ayat (2)</strong></td>
+                        <td>Tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak</td>
+                        <td>Hak</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pasal 27 ayat (3)</strong></td>
+                        <td>Tiap-tiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara</td>
+                        <td>Hak + Kewajiban</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pasal 28A - 28J</strong></td>
+                        <td>Hak Asasi Manusia (HAM)</td>
+                        <td>Hak</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pasal 28E ayat (3)</strong></td>
+                        <td>Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat</td>
+                        <td>Hak</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pasal 29 ayat (2)</strong></td>
+                        <td>Negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya</td>
+                        <td>Hak</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pasal 30 ayat (1)</strong></td>
+                        <td>Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara</td>
+                        <td>Hak + Kewajiban</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pasal 31 ayat (1)</strong></td>
+                        <td>Setiap warga negara berhak mendapat pendidikan</td>
+                        <td>Hak</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pasal 31 ayat (2)</strong></td>
+                        <td>Setiap warga negara wajib mengikuti pendidikan dasar</td>
+                        <td>Kewajiban</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pasal 34 ayat (1)</strong></td>
+                        <td>Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara</td>
+                        <td>Hak</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="quote-box">
+                <strong>"Setiap warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan serta wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya."</strong>
+                <span class="source">— Pasal 27 ayat (1) UUD NRI 1945</span>
+            </div>
+
+            <h2>🎯 C. Jenis-Jenis Hak Warga Negara Indonesia</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="icon">⚖️</div>
+                    <h4>Hak di Bidang Hukum & Pemerintahan</h4>
+                    <p>Mendapatkan perlakuan yang sama di hadapan hukum, mendapatkan perlindungan hukum, dan ikut serta dalam pemerintahan.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="icon">💼</div>
+                    <h4>Hak di Bidang Ekonomi</h4>
+                    <p>Hak atas pekerjaan dan penghidupan yang layak, hak atas jaminan sosial, hak milik pribadi, dan hak untuk melakukan kegiatan ekonomi.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="icon">📚</div>
+                    <h4>Hak di Bidang Pendidikan & Kebudayaan</h4>
+                    <p>Hak mendapat pendidikan, hak mengembangkan diri, hak atas kebebasan berbudaya, dan hak menikmati kemajuan ilmu pengetahuan.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="icon">🗣️</div>
+                    <h4>Hak di Bidang Politik</h4>
+                    <p>Hak memilih dan dipilih dalam pemilu, hak berserikat dan berkumpul, hak mengeluarkan pendapat, dan hak mendirikan organisasi politik.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="icon">🕌</div>
+                    <h4>Hak di Bidang Agama</h4>
+                    <p>Hak memeluk agama, hak beribadah menurut agama masing-masing, hak mendapat pendidikan agama, dan kebebasan beragama.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="icon">🛡️</div>
+                    <h4>Hak di Bidang Pertahanan & Keamanan</h4>
+                    <p>Hak ikut serta dalam upaya pembelaan negara, hak mendapatkan rasa aman, dan hak mendapatkan perlindungan dari ancaman.</p>
+                </div>
+            </div>
+
+            <h2>📋 D. Jenis-Jenis Kewajiban Warga Negara Indonesia</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="icon">⚖️</div>
+                    <h4>Kewajiban di Bidang Hukum</h4>
+                    <p>Menjunjung hukum dan pemerintahan, mentaati peraturan perundang-undangan yang berlaku, dan menghormati hak asasi orang lain.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="icon">🛡️</div>
+                    <h4>Kewajiban Bela Negara</h4>
+                    <p>Ikut serta dalam usaha pertahanan dan keamanan negara, menjaga persatuan dan kesatuan bangsa.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="icon">📚</div>
+                    <h4>Kewajiban Pendidikan</h4>
+                    <p>Mengikuti pendidikan dasar bagi setiap warga negara (Pasal 31 ayat 2).</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="icon">💰</div>
+                    <h4>Kewajiban Pajak</h4>
+                    <p>Membayar pajak dan iuran lainnya yang ditetapkan oleh negara sesuai peraturan perundang-undangan.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="icon">🤝</div>
+                    <h4>Kewajiban Sosial</h4>
+                    <p>Turut serta dalam pembangunan nasional, menjaga ketertiban sosial, dan menghormati nilai-nilai masyarakat.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="icon">🏳️</div>
+                    <h4>Kewajiban Nasional</h4>
+                    <p>Menjaga nama baik bangsa dan negara, mencintai tanah air, dan melestarikan budaya bangsa.</p>
+                </div>
+            </div>
+
+            <h2>⚖️ E. Keseimbangan Hak dan Kewajiban</h2>
+            
+            <p>
+                Pelaksanaan hak dan kewajiban harus dilakukan secara <strong>seimbang dan proporsional</strong>. Tidak boleh hanya menuntut hak tanpa melaksanakan kewajiban, atau sebaliknya. Keseimbangan ini merupakan prinsip penting dalam kehidupan bernegara yang demokratis.
+            </p>
+
+            <h3>Prinsip Keseimbangan Hak dan Kewajiban:</h3>
+            <ol>
+                <li><strong>Prinsip Keadilan:</strong> Setiap warga negara mendapatkan hak sesuai dengan kewajiban yang telah dilaksanakannya.</li>
+                <li><strong>Prinsip Tanggung Jawab:</strong> Pelaksanaan kewajiban harus disertai dengan rasa tanggung jawab penuh.</li>
+                <li><strong>Prinsip Kepentingan Umum:</strong> Kepentingan bangsa dan negara harus diutamakan di atas kepentingan pribadi atau golongan.</li>
+                <li><strong>Prinsip Kesetaraan:</strong> Semua warga negara memiliki kedudukan yang sama di hadapan hukum.</li>
+            </ol>
+
+            <div class="case-study">
+                <h4>📌 Contoh Kasus: Pelanggaran Hak dan Pengingkaran Kewajiban</h4>
+                <p><strong>Pelanggaran Hak Warga Negara:</strong></p>
+                <ul>
+                    <li>Kasus ketidakadilan hukum</li>
+                    <li>Pembatasan kebebasan berpendapat secara sewenang-wenang</li>
+                    <li>Diskriminasi dalam pelayanan publik</li>
+                    <li>Pelanggaran hak atas pendidikan</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Pengingkaran Kewajiban Warga Negara:</strong></p>
+                <ul>
+                    <li>Tidak membayar pajak</li>
+                    <li>Melanggar peraturan lalu lintas</li>
+                    <li>Tidak ikut serta dalam pembelaan negara</li>
+                    <li>Melanggar protokol kesehatan</li>
+                </ul>
+            </div>
+
+            <h2>🌟 F. Pelaksanaan Hak dan Kewajiban dalam Kehidupan Sehari-hari</h2>
+            
+            <h3>1. Di Lingkungan Keluarga</h3>
+            <ul>
+                <li>Hak: Mendapatkan kasih sayang, pendidikan, dan perlindungan dari orang tua</li>
+                <li>Kewajiban: Menghormati orang tua, membantu pekerjaan rumah, belajar dengan rajin</li>
+            </ul>
+
+            <h3>2. Di Lingkungan Sekolah</h3>
+            <ul>
+                <li>Hak: Mendapatkan pengajaran, perlakuan adil, dan fasilitas belajar</li>
+                <li>Kewajiban: Mematuhi tata tertib sekolah, menghormati guru, menjaga kebersihan</li>
+            </ul>
+
+            <h3>3. Di Lingkungan Masyarakat</h3>
+            <ul>
+                <li>Hak: Mendapatkan perlindungan, pelayanan publik, dan rasa aman</li>
+                <li>Kewajiban: Ikut serta dalam kerja bakti, membayar iuran, menjaga ketertiban</li>
+            </ul>
+
+            <h3>4. Di Lingkungan Berbangsa dan Bernegara</h3>
+            <ul>
+                <li>Hak: Memilih dalam pemilu, mendapat pendidikan, pekerjaan yang layak</li>
+                <li>Kewajiban: Membayar pajak, menaati hukum, membela negara</li>
+            </ul>
+
+            <h2>🕌 G. Perspektif Pancasila terhadap Hak dan Kewajiban</h2>
+            
+            <p>
+                Pelaksanaan hak dan kewajiban warga negara di Indonesia harus senantiasa dilandasi oleh nilai-nilai <strong>Pancasila</strong>. Setiap sila dalam Pancasila memberikan pedoman moral dalam melaksanakan hak dan kewajiban.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Sila ke-1: Ketuhanan YME</h4>
+                    <p>Pelaksanaan hak dan kewajiban dilandasi oleh nilai-nilai religius dan ketakwaan kepada Tuhan YME.</p>
+                </div>
+                <div class="info-card">
+                    <h4>Sila ke-2: Kemanusiaan yang Adil dan Beradab</h4>
+                    <p>Menghormati hak asasi manusia dan melaksanakan kewajiban dengan sikap beradab.</p>
+                </div>
+                <div class="info-card">
+                    <h4>Sila ke-3: Persatuan Indonesia</h4>
+                    <p>Mengutamakan kepentingan bangsa di atas kepentingan pribadi dan golongan.</p>
+                </div>
+                <div class="info-card">
+                    <h4>Sila ke-4: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan</h4>
+                    <p>Pelaksanaan hak politik melalui musyawarah mufakat dan demokrasi yang bijaksana.</p>
+                </div>
+                <div class="info-card">
+                    <h4>Sila ke-5: Keadilan Sosial bagi Seluruh Rakyat Indonesia</h4>
+                    <p>Pelaksanaan hak dan kewajiban secara adil tanpa diskriminasi.</p>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                <strong>"Keberhasilan pelaksanaan hak dan kewajiban warga negara akan mewujudkan masyarakat yang adil, makmur, dan beradab sesuai dengan cita-cita Pancasila."</strong>
+                <span class="source">— Nilai-nilai Pancasila</span>
+            </div>
+
+            <h2>🎓 H. Pentingnya Kesadaran Hak dan Kewajiban bagi Generasi Muda</h2>
+            
+            <p>
+                Bagi generasi muda, kesadaran akan hak dan kewajiban sangat penting karena:
+            </p>
+            <ol>
+                <li><strong>Membentuk Karakter Warga Negara yang Baik:</strong> Kesadaran hak dan kewajiban membentuk pribadi yang bertanggung jawab dan peduli terhadap bangsa.</li>
+                <li><strong>Mencegah Pelanggaran Hukum:</strong> Dengan memahami kewajiban, generasi muda dapat menghindari perilaku yang melanggar hukum.</li>
+                <li><strong>Mewujudkan Demokrasi yang Sehat:</strong> Kesadaran hak politik mendorong partisipasi aktif dalam pembangunan demokrasi.</li>
+                <li><strong>Mempersiapkan Masa Depan:</strong> Generasi muda adalah calon pemimpin bangsa yang harus memiliki kesadaran bernegara yang tinggi.</li>
+                <li><strong>Membangun Nasionalisme:</strong> Kesadaran kewajiban bela negara menumbuhkan rasa cinta tanah air.</li>
+            </ol>
+
+            <div class="highlight-box">
+                <strong>🌟 Renungan:</strong><br>
+                Sebagai pelajar, kita harus menyadari bahwa menuntut ilmu adalah <strong>hak sekaligus kewajiban</strong>. Hak karena negara wajib menyediakan pendidikan, dan kewajiban karena kita harus mempersiapkan diri untuk menjadi warga negara yang berkualitas dan berkontribusi bagi bangsa.
+            </div>
+        </div>
+
+        <div id="uji-formatif" class="formative-test">
+            <h3>📝 Uji Formatif Bab 2</h3>
+            <p style="margin-bottom: 1.5rem;">Kerjakan soal-soal berikut untuk menguji pemahaman Anda tentang hak dan kewajiban warga negara.</p>
+
+            <div class="question" data-answer="B">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    Hak dan kewajiban warga negara Indonesia diatur secara konstitusional dalam…
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q1" id="q1a" value="A"><label for="q1a">A. Peraturan Pemerintah</label></div>
+                    <div class="option"><input type="radio" name="q1" id="q1b" value="B"><label for="q1b">B. UUD NRI Tahun 1945</label></div>
+                    <div class="option"><input type="radio" name="q1" id="q1c" value="C"><label for="q1c">C. Undang-Undang Dasar Sementara</label></div>
+                    <div class="option"><input type="radio" name="q1" id="q1d" value="D"><label for="q1d">D. Peraturan Presiden</label></div>
+                </div>
+                <div class="feedback" id="feedback1"><strong>Jawaban Benar: B</strong><br>UUD NRI Tahun 1945 merupakan konstitusi tertulis yang mengatur hak dan kewajiban warga negara secara konstitusional.</div>
+                <div class="result" id="result1"></div>
+            </div>
+
+            <div class="question" data-answer="C">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    Pasal 27 ayat (1) UUD NRI 1945 menyatakan bahwa…
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q2" id="q2a" value="A"><label for="q2a">A. Tiap warga negara berhak atas pekerjaan</label></div>
+                    <div class="option"><input type="radio" name="q2" id="q2b" value="B"><label for="q2b">B. Negara menjamin kemerdekaan beragama</label></div>
+                    <div class="option"><input type="radio" name="q2" id="q2c" value="C"><label for="q2c">C. Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan</label></div>
+                    <div class="option"><input type="radio" name="q2" id="q2d" value="D"><label for="q2d">D. Setiap warga negara wajib membayar pajak</label></div>
+                </div>
+                <div class="feedback" id="feedback2"><strong>Jawaban Benar: C</strong><br>Pasal 27 ayat (1) menyatakan kesamaan kedudukan warga negara di dalam hukum dan pemerintahan.</div>
+                <div class="result" id="result2"></div>
+            </div>
+
+            <div class="question" data-answer="A">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    Berikut yang merupakan contoh pelaksanaan kewajiban warga negara di bidang pendidikan adalah…
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q3" id="q3a" value="A"><label for="q3a">A. Mengikuti pendidikan dasar</label></div>
+                    <div class="option"><input type="radio" name="q3" id="q3b" value="B"><label for="q3b">B. Mendapatkan beasiswa</label></div>
+                    <div class="option"><input type="radio" name="q3" id="q3c" value="C"><label for="q3c">C. Memilih sekolah favorit</label></div>
+                    <div class="option"><input type="radio" name="q3" id="q3d" value="D"><label for="q3d">D. Mengajar di sekolah</label></div>
+                </div>
+                <div class="feedback" id="feedback3"><strong>Jawaban Benar: A</strong><br>Sesuai Pasal 31 ayat (2) UUD 1945, setiap warga negara wajib mengikuti pendidikan dasar.</div>
+                <div class="result" id="result3"></div>
+            </div>
+
+            <div class="question" data-answer="D">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    Hubungan antara hak dan kewajiban adalah…
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q4" id="q4a" value="A"><label for="q4a">A. Hak lebih penting daripada kewajiban</label></div>
+                    <div class="option"><input type="radio" name="q4" id="q4b" value="B"><label for="q4b">B. Kewajiban lebih penting daripada hak</label></div>
+                    <div class="option"><input type="radio" name="q4" id="q4c" value="C"><label for="q4c">C. Hak dan kewajiban tidak saling berkaitan</label></div>
+                    <div class="option"><input type="radio" name="q4" id="q4d" value="D"><label for="q4d">D. Hak dan kewajiban merupakan dua sisi yang tidak dapat dipisahkan</label></div>
+                </div>
+                <div class="feedback" id="feedback4"><strong>Jawaban Benar: D</strong><br>Hak dan kewajiban merupakan dua sisi mata uang yang tidak dapat dipisahkan. Seseorang memperoleh hak karena telah memenuhi kewajiban.</div>
+                <div class="result" id="result4"></div>
+            </div>
+
+            <div class="question" data-answer="B">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    Pasal 28A sampai 28J UUD NRI 1945 mengatur tentang…
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q5" id="q5a" value="A"><label for="q5a">A. Pemerintahan daerah</label></div>
+                    <div class="option"><input type="radio" name="q5" id="q5b" value="B"><label for="q5b">B. Hak Asasi Manusia (HAM)</label></div>
+                    <div class="option"><input type="radio" name="q5" id="q5c" value="C"><label for="q5c">C. Perekonomian nasional</label></div>
+                    <div class="option"><input type="radio" name="q5" id="q5d" value="D"><label for="q5d">D. Pertahanan negara</label></div>
+                </div>
+                <div class="feedback" id="feedback5"><strong>Jawaban Benar: B</strong><br>Pasal 28A sampai 28J mengatur tentang Hak Asasi Manusia (HAM) yang merupakan hak dasar setiap warga negara.</div>
+                <div class="result" id="result5"></div>
+            </div>
+
+            <div class="question" data-answer="C">
+                <div class="question-text">
+                    <span class="question-number">6</span>
+                    Berikut yang merupakan contoh pelanggaran hak warga negara adalah…
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q6" id="q6a" value="A"><label for="q6a">A. Tidak membayar pajak</label></div>
+                    <div class="option"><input type="radio" name="q6" id="q6b" value="B"><label for="q6b">B. Melanggar peraturan lalu lintas</label></div>
+                    <div class="option"><input type="radio" name="q6" id="q6c" value="C"><label for="q6c">C. Diskriminasi dalam pelayanan publik</label></div>
+                    <div class="option"><input type="radio" name="q6" id="q6d" value="D"><label for="q6d">D. Tidak ikut kerja bakti</label></div>
+                </div>
+                <div class="feedback" id="feedback6"><strong>Jawaban Benar: C</strong><br>Diskriminasi dalam pelayanan publik merupakan pelanggaran hak warga negara untuk mendapatkan perlakuan yang sama di hadapan hukum.</div>
+                <div class="result" id="result6"></div>
+            </div>
+
+            <div class="question" data-answer="A">
+                <div class="question-text">
+                    <span class="question-number">7</span>
+                    Sila Pancasila yang menjadi landasan moral pelaksanaan hak dan kewajiban secara adil adalah…
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q7" id="q7a" value="A"><label for="q7a">A. Keadilan sosial bagi seluruh rakyat Indonesia</label></div>
+                    <div class="option"><input type="radio" name="q7" id="q7b" value="B"><label for="q7b">B. Persatuan Indonesia</label></div>
+                    <div class="option"><input type="radio" name="q7" id="q7c" value="C"><label for="q7c">C. Ketuhanan Yang Maha Esa</label></div>
+                    <div class="option"><input type="radio" name="q7" id="q7d" value="D"><label for="q7d">D. Kerakyatan yang dipimpin oleh hikmat kebijaksanaan</label></div>
+                </div>
+                <div class="feedback" id="feedback7"><strong>Jawaban Benar: A</strong><br>Sila ke-5 (Keadilan sosial bagi seluruh rakyat Indonesia) menjadi landasan moral pelaksanaan hak dan kewajiban secara adil tanpa diskriminasi.</div>
+                <div class="result" id="result7"></div>
+            </div>
+
+            <div class="question" data-answer="D">
+                <div class="question-text">
+                    <span class="question-number">8</span>
+                    Pasal 30 ayat (1) UUD NRI 1945 mengatur tentang…
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q8" id="q8a" value="A"><label for="q8a">A. Hak atas pendidikan</label></div>
+                    <div class="option"><input type="radio" name="q8" id="q8b" value="B"><label for="q8b">B. Kemerdekaan beragama</label></div>
+                    <div class="option"><input type="radio" name="q8" id="q8c" value="C"><label for="q8c">C. Hak atas pekerjaan</label></div>
+                    <div class="option"><input type="radio" name="q8" id="q8d" value="D"><label for="q8d">D. Hak dan kewajiban ikut serta dalam pertahanan dan keamanan negara</label></div>
+                </div>
+                <div class="feedback" id="feedback8"><strong>Jawaban Benar: D</strong><br>Pasal 30 ayat (1) menyatakan tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara.</div>
+                <div class="result" id="result8"></div>
+            </div>
+
+            <div class="question" data-answer="B">
+                <div class="question-text">
+                    <span class="question-number">9</span>
+                    Berikut yang merupakan contoh pengingkaran kewajiban warga negara adalah…
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q9" id="q9a" value="A"><label for="q9a">A. Mendapatkan pelayanan kesehatan</label></div>
+                    <div class="option"><input type="radio" name="q9" id="q9b" value="B"><label for="q9b">B. Tidak membayar pajak</label></div>
+                    <div class="option"><input type="radio" name="q9" id="q9c" value="C"><label for="q9c">C. Menggunakan hak pilih dalam pemilu</label></div>
+                    <div class="option"><input type="radio" name="q9" id="q9d" value="D"><label for="q9d">D. Mendapatkan perlindungan hukum</label></div>
+                </div>
+                <div class="feedback" id="feedback9"><strong>Jawaban Benar: B</strong><br>Tidak membayar pajak merupakan contoh pengingkaran kewajiban warga negara karena pajak merupakan sumber pendapatan negara yang digunakan untuk pembangunan.</div>
+                <div class="result" id="result9"></div>
+            </div>
+
+            <div class="question" data-answer="C">
+                <div class="question-text">
+                    <span class="question-number">10</span>
+                    Sebagai pelajar, pelaksanaan kewajiban yang paling tepat dalam kehidupan sehari-hari adalah…
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q10" id="q10a" value="A"><label for="q10a">A. Menuntut hak untuk tidak belajar</label></div>
+                    <div class="option"><input type="radio" name="q10" id="q10b" value="B"><label for="q10b">B. Hanya datang ke sekolah tanpa belajar</label></div>
+                    <div class="option"><input type="radio" name="q10" id="q10c" value="C"><label for="q10c">C. Belajar dengan rajin dan mematuhi tata tertib sekolah</label></div>
+                    <div class="option"><input type="radio" name="q10" id="q10d" value="D"><label for="q10d">D. Mengabaikan tugas dari guru</label></div>
+                </div>
+                <div class="feedback" id="feedback10"><strong>Jawaban Benar: C</strong><br>Sebagai pelajar, kewajiban utama adalah belajar dengan rajin dan mematuhi tata tertib sekolah sebagai bentuk pelaksanaan kewajiban di bidang pendidikan.</div>
+                <div class="result" id="result10"></div>
+            </div>
+
+            <button class="btn-check" onclick="checkAnswers()">Periksa Jawaban</button>
+        </div>
+
+        <div class="content-box" style="text-align: center;">
+            <h2>🎯 Ringkasan Bab 2</h2>
+            <p style="margin: 1.5rem 0;">
+                Selamat! Anda telah menyelesaikan Bab 2 tentang Hak dan Kewajiban Warga Negara. Anda telah mempelajari:
+            </p>
+            <ul style="text-align: left; display: inline-block; margin: 1rem 0;">
+                <li>Pengertian hak dan kewajiban warga negara</li>
+                <li>Dasar hukum hak dan kewajiban dalam UUD NRI 1945</li>
+                <li>Jenis-jenis hak warga negara (hukum, ekonomi, pendidikan, politik, agama, pertahanan)</li>
+                <li>Jenis-jenis kewajiban warga negara</li>
+                <li>Keseimbangan hak dan kewajiban</li>
+                <li>Pelaksanaan hak dan kewajiban di berbagai lingkungan</li>
+                <li>Perspektif Pancasila terhadap hak dan kewajiban</li>
+                <li>Pentingnya kesadaran hak dan kewajiban bagi generasi muda</li>
+            </ul>
+            
+            <div class="nav-buttons">
+                <a href="1.html" class="nav-btn">← Bab 1: Pancasila & UUD 1945</a>
+                <a href="uji-formatif-2.html" class="nav-btn primary">📝 Uji Formatif Lengkap</a>
+                <a href="3.html" class="nav-btn">UTS →</a>
+            </div>
+            <br>
+            <a href="index.html" class="nav-btn" style="display: inline-block; margin-top: 1rem;">🏠 Kembali ke Beranda</a>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Bab 2: Hak dan Kewajiban Warga Negara</strong></p>
+        <p>PKn Kelas 9 — Hildawati, S.Pd · MTsN 6 Agam</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+            © 2026 · Membentuk Warga Negara yang Cerdas dan Berkarakter
+        </p>
+    </footer>
+
+    <script>
+        let testCompleted = false;
+        
+        function checkAnswers() {
+            let correct = 0;
+            let total = 10;
+            let allAnswered = true;
+            
+            const questions = document.querySelectorAll('.question[data-answer]');
+            
+            questions.forEach((question, index) => {
+                const i = index + 1;
+                const correctAnswer = question.getAttribute('data-answer');
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`);
+                const resultDiv = document.getElementById(`result${i}`);
+                const feedbackDiv = document.getElementById(`feedback${i}`);
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    return;
+                }
+                
+                if (selectedOption.value === correctAnswer) {
+                    correct++;
+                    resultDiv.className = 'result correct';
+                    resultDiv.innerHTML = '✓ Jawaban Anda Benar!';
+                } else {
+                    resultDiv.className = 'result incorrect';
+                    resultDiv.innerHTML = `✗ Jawaban Anda Salah. Jawaban yang benar: ${correctAnswer}`;
+                }
+                
+                resultDiv.style.display = 'block';
+                feedbackDiv.style.display = 'block';
+            });
+            
+            if (!allAnswered) {
+                alert('⚠️ Silakan jawab semua soal terlebih dahulu!');
+                return;
+            }
+            
+            if (!testCompleted) {
+                testCompleted = true;
+                updateProgress(100);
+            }
+            
+            const score = (correct / total) * 100;
+            setTimeout(() => {
+                let message = '';
+                if (score >= 80) message = '🌟 Luar Biasa! Pemahaman Anda tentang hak dan kewajiban sangat baik!';
+                else if (score >= 70) message = '👍 Bagus! Anda telah memahami sebagian besar materi.';
+                else if (score >= 60) message = '📚 Cukup baik. Silakan baca kembali materi yang belum dipahami.';
+                else message = '💪 Perlu belajar lebih giat. Baca ulang materi dan coba lagi!';
+                
+                alert(`📊 Skor Anda: ${correct}/${total} (${score}%)\n\n${message}`);
+            }, 500);
+        }
+        
+        function updateProgress(percentage) {
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressBar').textContent = percentage + '%';
+            localStorage.setItem('bab2_progress', percentage);
+        }
+        
+        window.onload = function() {
+            const savedProgress = localStorage.getItem('bab2_progress');
+            if (savedProgress) {
+                document.getElementById('progressBar').style.width = savedProgress + '%';
+                document.getElementById('progressBar').textContent = savedProgress + '%';
+            }
+        };
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTS PKn Kelas 9 | Hildawati, S.Pd</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .top-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .top-bar .brand { font-weight: bold; font-size: 1.1rem; }
+        .top-bar nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .top-bar nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+        .top-bar nav a:hover { opacity: 0.8; }
+        
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .header-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-top: 5px solid #667eea;
+        }
+        .header-card .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .header-card h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .header-card .subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .score-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .score-item {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .score-item .label { font-size: 0.85rem; color: #718096; }
+        .score-item .value { font-size: 1.5rem; font-weight: bold; color: #667eea; }
+        
+        .identity-form {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        .identity-form h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0 1.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        
+        .stimulus-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            font-style: italic;
+            color: #4a5568;
+        }
+        .stimulus-box .source {
+            display: block;
+            margin-top: 0.8rem;
+            font-weight: bold;
+            color: #667eea;
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .q-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .q-text { font-size: 1.1rem; font-weight: 600; color: #2d3748; }
+        
+        .options { margin-left: 3.2rem; }
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            background: #f7fafc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .option-label:hover { background: #edf2f7; }
+        .option-label input { margin-right: 1rem; margin-top: 0.3rem; transform: scale(1.2); }
+        .option-label.correct { background: #c6f6d5; border-color: #48bb78; }
+        .option-label.incorrect { background: #fed7d7; border-color: #f56565; }
+        
+        .tf-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .tf-option {
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .tf-option:hover { background: #edf2f7; }
+        .tf-option input { margin-right: 0.5rem; }
+        .tf-option.correct { background: #c6f6d5; border-color: #48bb78; }
+        .tf-option.incorrect { background: #fed7d7; border-color: #f56565; }
+        
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .matching-item {
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+        }
+        .matching-item select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+        }
+        .matching-item.correct { border-color: #48bb78; background: #c6f6d5; }
+        .matching-item.incorrect { border-color: #f56565; background: #fed7d7; }
+        
+        .btn-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6); }
+        .btn-secondary { background: white; color: #667eea; border: 2px solid #667eea; }
+        .btn-secondary:hover { background: #667eea; color: white; }
+        
+        .result-panel {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            border: 2px solid #667eea;
+        }
+        .result-panel h2 { color: #667eea; margin-bottom: 1rem; }
+        .final-score { font-size: 3rem; font-weight: bold; color: #764ba2; }
+        
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #e7f3ff;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.95rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #718096;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-card h1 { font-size: 1.5rem; }
+            .options { margin-left: 0; }
+            .question-header { flex-direction: column; }
+            .matching-container { grid-template-columns: 1fr; }
+            .tf-options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="brand">📚 UTS PKn Kelas 9</div>
+        <nav>
+            <a href="index.html">🏠 Beranda</a>
+            <a href="1.html">📖 Bab 1</a>
+            <a href="2.html">📖 Bab 2</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="header-card">
+            <div class="badge">UJIAN TENGAH SEMESTER · PKN KELAS 9</div>
+            <h1>Evaluasi Komprehensif Bab 1 & 2</h1>
+            <p class="subtitle">Materi: Pancasila, UUD 1945, Bhinneka Tunggal Ika, NKRI, Hak & Kewajiban Warga Negara</p>
+            <p style="color: #718096; font-size: 0.95rem;">Waktu: 90 Menit | Total Soal: 40 | Skor Maksimal: 100</p>
+            
+            <div class="score-dashboard">
+                <div class="score-item">
+                    <div class="label">📋 PG HOTS</div>
+                    <div class="value" id="scorePG">0/40</div>
+                </div>
+                <div class="score-item">
+                    <div class="label">☑️ PG Kompleks</div>
+                    <div class="value" id="scoreComplex">0/20</div>
+                </div>
+                <div class="score-item">
+                    <div class="label">✓✗ Benar/Salah</div>
+                    <div class="value" id="scoreTF">0/10</div>
+                </div>
+                <div class="score-item">
+                    <div class="label">🔗 Menjodohkan</div>
+                    <div class="value" id="scoreMatch">0/10</div>
+                </div>
+                <div class="score-item">
+                    <div class="label"> Total</div>
+                    <div class="value" id="scoreTotal">0/100</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="identity-form">
+            <h3>📋 Identitas Siswa</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nama Lengkap *</label>
+                    <input type="text" id="studentName" placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label>NIS *</label>
+                    <input type="text" id="studentNIS" placeholder="Masukkan NIS">
+                </div>
+                <div class="form-group">
+                    <label>Kelas *</label>
+                    <select id="studentClass">
+                        <option value="">Pilih Kelas</option>
+                        <option>9A</option>
+                        <option>9B</option>
+                        <option>9C</option>
+                        <option>9D</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Ujian</label>
+                    <input type="date" id="examDate">
+                </div>
+            </div>
+            <p style="margin-top: 1rem; color: #e53e3e; font-size: 0.9rem;">⚠️ Harap isi Nama, NIS, dan Kelas sebelum mengerjakan!</p>
+        </div>
+
+        <form id="quizForm">
+            <!-- BAGIAN A: PILIHAN GANDA HOTS -->
+            <div class="section-title">
+                <span>📋 Bagian A: Pilihan Ganda HOTS (Higher Order Thinking Skills)</span>
+                <span style="font-size: 0.9rem;">20 soal × 2 poin = 40</span>
+            </div>
+
+            <!-- Soal 1 -->
+            <div class="question-card" data-answer="C">
+                <div class="stimulus-box">
+                    <strong>Stimulus 1:</strong><br>
+                    Pada sidang BPUPKI tanggal 1 Juni 1945, Ir. Soekarno menyampaikan pidato tentang dasar negara yang kemudian dikenal sebagai Pancasila. Namun, rumusan final Pancasila yang tercantum dalam Pembukaan UUD 1945 mengalami perubahan urutan sila dibandingkan pidato tersebut. Perubahan ini dilakukan melalui proses musyawarah yang mendalam oleh Panitia Sembilan.
+                    <span class="source">— Sejarah Perumusan Pancasila</span>
+                </div>
+                <div class="question-header">
+                    <div class="q-number">1</div>
+                    <div class="q-text">Berdasarkan stimulus di atas, apa makna filosofis dari perubahan urutan sila Pancasila oleh Panitia Sembilan?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q1" value="A"> A. Menunjukkan bahwa Pancasila dapat diubah sesuai keinginan pemimpin</label>
+                    <label class="option-label"><input type="radio" name="q1" value="B"> B. Membuktikan bahwa rumusan Soekarno tidak sempurna</label>
+                    <label class="option-label"><input type="radio" name="q1" value="C"> C. Mencerminkan proses demokratis dan musyawarah untuk mencapai kesepakatan bersama</label>
+                    <label class="option-label"><input type="radio" name="q1" value="D"> D. Menghilangkan nilai-nilai asli yang diusulkan Soekarno</label>
+                </div>
+                <div class="feedback" id="feedback1"><strong>Jawaban Benar: C</strong><br>Perubahan urutan sila melalui musyawarah Panitia Sembilan mencerminkan nilai demokrasi dan gotong royong dalam perumusan dasar negara.</div>
+            </div>
+
+            <!-- Soal 2 -->
+            <div class="question-card" data-answer="B">
+                <div class="stimulus-box">
+                    <strong>Stimulus 2:</strong><br>
+                    Seorang siswa bernama Andi berasal dari keluarga Tionghoa yang telah tinggal di Indonesia selama 3 generasi. Ia fasih berbahasa Indonesia, mengenal budaya lokal, dan aktif dalam kegiatan sekolah. Namun, beberapa teman sekelasnya masih menganggap Andi sebagai "orang asing" karena perbedaan etnis.
+                    <span class="source">— Kasus Diskriminasi di Sekolah</span>
+                </div>
+                <div class="question-header">
+                    <div class="q-number">2</div>
+                    <div class="q-text">Berdasarkan Pasal 26 UUD 1945 dan nilai Bhinneka Tunggal Ika, bagaimana seharusnya sikap yang tepat terhadap kasus Andi?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q2" value="A"> A. Andi harus membuktikan bahwa ia lebih Indonesia dari suku asli</label>
+                    <label class="option-label"><input type="radio" name="q2" value="B"> B. Andi adalah warga negara Indonesia yang sah dan berhak mendapat perlakuan sama</label>
+                    <label class="option-label"><input type="radio" name="q2" value="C"> C. Andi harus meninggalkan budaya Tionghoa untuk diterima</label>
+                    <label class="option-label"><input type="radio" name="q2" value="D"> D. Perbedaan etnis membuat Andi tidak bisa menjadi warga negara sejati</label>
+                </div>
+                <div class="feedback" id="feedback2"><strong>Jawaban Benar: B</strong><br>Pasal 26 UUD 1945 menyatakan warga negara adalah orang bangsa Indonesia asli dan orang bangsa lain yang disahkan UU. Bhinneka Tunggal Ika mengajarkan penghargaan terhadap keberagaman.</div>
+            </div>
+
+            <!-- Soal 3 -->
+            <div class="question-card" data-answer="D">
+                <div class="stimulus-box">
+                    <strong>Stimulus 3:</strong><br>
+                    Pemerintah Indonesia menerapkan sistem otonomi daerah sejak tahun 1999. Melalui sistem ini, daerah diberikan kewenangan untuk mengatur dan mengurus urusan pemerintahan sendiri, kecuali urusan politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama.
+                    <span class="source">— UU No. 22 Tahun 1999 tentang Pemerintahan Daerah</span>
+                </div>
+                <div class="question-header">
+                    <div class="q-number">3</div>
+                    <div class="q-text">Bagaimana hubungan antara sistem otonomi daerah dengan prinsip Negara Kesatuan Republik Indonesia (NKRI)?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q3" value="A"> A. Otonomi daerah bertentangan dengan NKRI karena membuat daerah merdeka</label>
+                    <label class="option-label"><input type="radio" name="q3" value="B"> B. Otonomi daerah mengubah Indonesia menjadi negara federasi</label>
+                    <label class="option-label"><input type="radio" name="q3" value="C"> C. Otonomi daerah melemahkan kekuasaan pemerintah pusat secara total</label>
+                    <label class="option-label"><input type="radio" name="q3" value="D"> D. Otonomi daerah memperkuat NKRI dengan memberikan kewenangan terbatas dalam kerangka kesatuan</label>
+                </div>
+                <div class="feedback" id="feedback3"><strong>Jawaban Benar: D</strong><br>Otonomi daerah tidak mengubah bentuk negara kesatuan. Daerah tetap bagian dari NKRI dengan kewenangan terbatas yang diatur pusat.</div>
+            </div>
+
+            <!-- Soal 4 -->
+            <div class="question-card" data-answer="A">
+                <div class="stimulus-box">
+                    <strong>Stimulus 4:</strong><br>
+                    Pada tahun 2020, sebuah perusahaan multinasional ingin membuka tambang di wilayah adat Papua. Masyarakat adat menolak karena khawatir merusak lingkungan dan menghilangkan hak ulayat mereka. Pemerintah daerah mendukung masyarakat adat, namun pemerintah pusat memberi izin dengan alasan pembangunan ekonomi nasional.
+                    <span class="source">— Konflik Hak Masyarakat Adat vs Pembangunan</span>
+                </div>
+                <div class="question-header">
+                    <div class="q-number">4</div>
+                    <div class="q-text">Berdasarkan konsep hak dan kewajiban warga negara, bagaimana solusi yang paling adil untuk kasus ini?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q4" value="A"> A. Menghormati hak masyarakat adat sambil mencari solusi pembangunan yang berkelanjutan</label>
+                    <label class="option-label"><input type="radio" name="q4" value="B"> B. Mengutamakan pembangunan ekonomi dengan mengorbankan hak masyarakat adat</label>
+                    <label class="option-label"><input type="radio" name="q4" value="C"> C. Menolak semua bentuk pembangunan di wilayah adat</label>
+                    <label class="option-label"><input type="radio" name="q4" value="D"> D. Memaksa masyarakat adat menerima kompensasi finansial</label>
+                </div>
+                <div class="feedback" id="feedback4"><strong>Jawaban Benar: A</strong><br>Solusi adil harus menghormati hak masyarakat adat (Pasal 28B UUD 1945) sambil mencari model pembangunan berkelanjutan yang menguntungkan semua pihak.</div>
+            </div>
+
+            <!-- Soal 5 -->
+            <div class="question-card" data-answer="C">
+                <div class="stimulus-box">
+                    <strong>Stimulus 5:</strong><br>
+                    Media sosial dipenuhi dengan berita hoaks tentang calon pemimpin daerah. Seorang warga negara bernama Budi menyebarkan berita tersebut tanpa verifikasi karena ingin menjatuhkan lawan politik. Akibatnya, terjadi konflik horizontal di masyarakat dan beberapa orang terluka dalam bentrokan.
+                    <span class="source">— Kasus Penyebaran Hoaks</span>
+                </div>
+                <div class="question-header">
+                    <div class="q-number">5</div>
+                    <div class="q-text">Analisis kasus di atas berdasarkan hak dan kewajiban warga negara! Apa yang dilanggar Budi?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q5" value="A"> A. Budi menggunakan hak berpendapat secara bebas</label>
+                    <label class="option-label"><input type="radio" name="q5" value="B"> B. Budi berhak menyebarkan informasi politik</label>
+                    <label class="option-label"><input type="radio" name="q5" value="C"> C. Budi melanggar kewajiban menghormati hak orang lain dan menjaga ketertiban umum</label>
+                    <label class="option-label"><input type="radio" name="q5" value="D"> D. Budi melaksanakan kewajiban politik dengan aktif</label>
+                </div>
+                <div class="feedback" id="feedback5"><strong>Jawaban Benar: C</strong><br>Pasal 28J UUD 1945 menyatakan dalam menjalankan hak dan kebebasannya, setiap orang wajib menghormati hak orang lain dan mematuhi pembatasan yang ditetapkan UU.</div>
+            </div>
+
+            <!-- Soal 6 -->
+            <div class="question-card" data-answer="B">
+                <div class="stimulus-box">
+                    <strong>Stimulus 6:</strong><br>
+                    Indonesia memiliki lebih dari 1.300 suku bangsa dengan bahasa, adat istiadat, dan budaya yang berbeda-beda. Namun, semua suku tersebut bersatu dalam satu negara dengan satu bahasa persatuan (Bahasa Indonesia), satu bendera (Merah Putih), dan satu dasar negara (Pancasila).
+                    <span class="source">— Keberagaman Indonesia</span>
+                </div>
+                <div class="question-header">
+                    <div class="q-number">6</div>
+                    <div class="q-text">Apa faktor utama yang membuat Indonesia tetap bersatu despite keberagaman yang sangat besar?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q6" value="A"> A. Kekuatan militer yang menekan semua suku</label>
+                    <label class="option-label"><input type="radio" name="q6" value="B"> B. Kesepakatan luhur para pendiri bangsa melalui Pancasila dan UUD 1945</label>
+                    <label class="option-label"><input type="radio" name="q6" value="C"> C. Dominasi suku Jawa terhadap suku lainnya</label>
+                    <label class="option-label"><input type="radio" name="q6" value="D"> D. Paksaan dari pemerintah kolonial Belanda</label>
+                </div>
+                <div class="feedback" id="feedback6"><strong>Jawaban Benar: B</strong><br>Pancasila dan UUD 1945 merupakan kesepakatan luhur (social contract) para pendiri bangsa yang menjadi pemersatu keberagaman Indonesia.</div>
+            </div>
+
+            <!-- Soal 7 -->
+            <div class="question-card" data-answer="D">
+                <div class="stimulus-box">
+                    <strong>Stimulus 7:</strong><br>
+                    Seorang pengusaha kaya tidak membayar pajak selama 5 tahun dengan alasan uang tersebut bisa digunakan untuk mengembangkan usahanya dan menciptakan lapangan kerja. Ia berargumen bahwa kontribusinya kepada negara sudah cukup dengan membuka lapangan kerja.
+                    <span class="source">— Kasus Penggelapan Pajak</span>
+                </div>
+                <div class="question-header">
+                    <div class="q-number">7</div>
+                    <div class="q-text">Berdasarkan UUD 1945 dan konsep kewarganegaraan, bagaimana penilaian terhadap argumen pengusaha tersebut?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q7" value="A"> A. Argumen benar karena menciptakan lapangan kerja lebih penting dari pajak</label>
+                    <label class="option-label"><input type="radio" name="q7" value="B"> B. Argumen benar karena pajak hanya untuk negara miskin</label>
+                    <label class="option-label"><input type="radio" name="q7" value="C"> C. Argumen salah karena pajak tidak penting bagi negara maju</label>
+                    <label class="option-label"><input type="radio" name="q7" value="D"> D. Argumen salah karena membayar pajak adalah kewajiban konstitusional setiap warga negara</label>
+                </div>
+                <div class="feedback" id="feedback7"><strong>Jawaban Benar: D</strong><br>Membayar pajak adalah kewajiban konstitusional (Pasal 23A UUD 1945). Pajak digunakan untuk pembangunan nasional yang menguntungkan semua warga negara.</div>
+            </div>
+
+            <!-- Soal 8 -->
+            <div class="question-card" data-answer="A">
+                <div class="stimulus-box">
+                    <strong>Stimulus 8:</strong><br>
+                    Pada era reformasi, UUD 1945 mengalami 4 kali amandemen (1999-2002). Salah satu perubahan penting adalah pembatasan masa jabatan presiden maksimal 2 periode. Sebelumnya, tidak ada batasan masa jabatan presiden.
+                    <span class="source">— Amandemen UUD 1945</span>
+                </div>
+                <div class="question-header">
+                    <div class="q-number">8</div>
+                    <div class="q-text">Apa tujuan utama pembatasan masa jabatan presiden dalam amandemen UUD 1945?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q8" value="A"> A. Mencegah kekuasaan absolut dan mewujudkan checks and balances</label>
+                    <label class="option-label"><input type="radio" name="q8" value="B"> B. Melemahkan posisi presiden secara total</label>
+                    <label class="option-label"><input type="radio" name="q8" value="C"> C. Memberikan kekuasaan lebih kepada DPR</label>
+                    <label class="option-label"><input type="radio" name="q8" value="D"> D. Menghapuskan lembaga kepresidenan</label>
+                </div>
+                <div class="feedback" id="feedback8"><strong>Jawaban Benar: A</strong><br>Pembatasan masa jabatan bertujuan mencegah kekuasaan absolut (authoritarianism) dan mewujudkan prinsip checks and balances dalam demokrasi.</div>
+            </div>
+
+            <!-- Soal 9 -->
+            <div class="question-card" data-answer="C">
+                <div class="stimulus-box">
+                    <strong>Stimulus 9:</strong><br>
+                    Sebuah sekolah di Jakarta memiliki siswa dari berbagai latar belakang: Muslim, Kristen, Hindu, Buddha, dan Konghucu. Sekolah mengadakan kegiatan keagamaan bersama di mana setiap siswa berdoa menurut agamanya masing-masing, kemudian saling menghormati dan bekerja sama dalam kegiatan sosial.
+                    <span class="source">— Praktik Toleransi di Sekolah</span>
+                </div>
+                <div class="question-header">
+                    <div class="q-number">9</div>
+                    <div class="q-text">Praktik di sekolah tersebut mencerminkan penerapan sila Pancasila yang mana dan bagaimana hubungannya dengan Bhinneka Tunggal Ika?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q9" value="A"> A. Sila ke-2, karena semua agama sama derajatnya</label>
+                    <label class="option-label"><input type="radio" name="q9" value="B"> B. Sila ke-3, karena persatuan lebih penting dari agama</label>
+                    <label class="option-label"><input type="radio" name="q9" value="C"> C. Sila ke-1, karena menghormati keberagaman agama sesuai Bhinneka Tunggal Ika</label>
+                    <label class="option-label"><input type="radio" name="q9" value="D"> D. Sila ke-5, karena semua siswa diperlakukan sama</label>
+                </div>
+                <div class="feedback" id="feedback9"><strong>Jawaban Benar: C</strong><br>Sila ke-1 (Ketuhanan YME) menjamin kebebasan beragama. Bhinneka Tunggal Ika mengajarkan persatuan dalam keberagaman, termasuk keberagaman agama.</div>
+            </div>
+
+            <!-- Soal 10 -->
+            <div class="question-card" data-answer="B">
+                <div class="stimulus-box">
+                    <strong>Stimulus 10:</strong><br>
+                    Pemerintah Indonesia menolak tekanan negara asing yang ingin mencampuri urusan internal Indonesia terkait kebijakan Papua. Indonesia menegaskan bahwa Papua adalah bagian integral dari NKRI dan urusan Papua adalah urusan dalam negeri Indonesia.
+                    <span class="source">— Diplomasi Indonesia di PBB</span>
+                </div>
+                <div class="question-header">
+                    <div class="q-number">10</div>
+                    <div class="q-text">Sikap pemerintah Indonesia tersebut berdasarkan pada prinsip NKRI yang mana?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q10" value="A"> A. NKRI adalah negara kepulauan</label>
+                    <label class="option-label"><input type="radio" name="q10" value="B"> B. NKRI adalah negara kesatuan yang berdaulat dan tidak dapat dibagi</label>
+                    <label class="option-label"><input type="radio" name="q10" value="C"> C. NKRI adalah negara demokrasi liberal</label>
+                    <label class="option-label"><input type="radio" name="q10" value="D"> D. NKRI adalah negara agama</label>
+                </div>
+                <div class="feedback" id="feedback10"><strong>Jawaban Benar: B</strong><br>NKRI adalah negara kesatuan yang berdaulat. Prinsip ini menegaskan bahwa wilayah Indonesia tidak dapat dibagi dan urusan internal adalah hak berdaulat negara.</div>
+            </div>
+
+            <!-- Soal 11-20 akan dilanjutkan dengan format serupa -->
+            <!-- Soal 11 -->
+            <div class="question-card" data-answer="D">
+                <div class="stimulus-box">
+                    <strong>Stimulus 11:</strong><br>
+                    Seorang anggota DPR mengusulkan RUU yang bertentangan dengan nilai Pancasila. Beberapa fraksi mendukung dengan alasan kepentingan politik golongan, sementara fraksi lain menolak karena bertentangan dengan dasar negara.
+                </div>
+                <div class="question-header">
+                    <div class="q-number">11</div>
+                    <div class="q-text">Bagaimana seharusnya proses legislasi yang sesuai dengan nilai Pancasila?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q11" value="A"> A. RUU harus disetujui karena merupakan hak DPR</label>
+                    <label class="option-label"><input type="radio" name="q11" value="B"> B. RUU harus ditolak tanpa pembahasan</label>
+                    <label class="option-label"><input type="radio" name="q11" value="C"> C. RUU harus diputuskan oleh presiden saja</label>
+                    <label class="option-label"><input type="radio" name="q11" value="D"> D. RUU harus diuji kesesuaiannya dengan Pancasila melalui musyawarah demokratis</label>
+                </div>
+                <div class="feedback" id="feedback11"><strong>Jawaban Benar: D</strong><br>Setiap produk hukum harus sesuai dengan Pancasila sebagai sumber dari segala sumber hukum. Proses legislasi harus melalui musyawarah yang menghormati nilai dasar negara.</div>
+            </div>
+
+            <!-- Soal 12 -->
+            <div class="question-card" data-answer="A">
+                <div class="stimulus-box">
+                    <strong>Stimulus 12:</strong><br>
+                    Di sebuah desa, terjadi konflik antara penduduk asli dan pendatang terkait akses terhadap sumber daya alam. Penduduk asli mengklaim hak ulayat, sementara pendatang merasa berhak karena telah tinggal lama dan membayar pajak.
+                </div>
+                <div class="question-header">
+                    <div class="q-number">12</div>
+                    <div class="q-text">Berdasarkan konsep hak dan kewajiban, bagaimana solusi yang paling adil?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q12" value="A"> A. Mengakui hak kedua pihak dan mencari solusi melalui musyawarah dengan menghormati hukum adat dan nasional</label>
+                    <label class="option-label"><input type="radio" name="q12" value="B"> B. Mengutamakan hak penduduk asli karena lebih dulu menempati</label>
+                    <label class="option-label"><input type="radio" name="q12" value="C"> C. Mengutamakan hak pendatang karena membayar pajak</label>
+                    <label class="option-label"><input type="radio" name="q12" value="D"> D. Membagi sumber daya sama rata tanpa mempertimbangkan sejarah</label>
+                </div>
+                <div class="feedback" id="feedback12"><strong>Jawaban Benar: A</strong><br>Solusi adil harus menghormati hak semua pihak melalui musyawarah, dengan mempertimbangkan hukum adat dan nasional secara seimbang.</div>
+            </div>
+
+            <!-- Soal 13 -->
+            <div class="question-card" data-answer="C">
+                <div class="stimulus-box">
+                    <strong>Stimulus 13:</strong><br>
+                    Indonesia menganut sistem demokrasi Pancasila yang berbeda dengan demokrasi liberal. Dalam demokrasi Pancasila, pengambilan keputusan mengutamakan musyawarah mufakat, bukan voting semata.
+                </div>
+                <div class="question-header">
+                    <div class="q-number">13</div>
+                    <div class="q-text">Apa keunggulan demokrasi Pancasila dibandingkan demokrasi liberal?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q13" value="A"> A. Demokrasi Pancasila lebih cepat dalam pengambilan keputusan</label>
+                    <label class="option-label"><input type="radio" name="q13" value="B"> B. Demokrasi Pancasila mengutamakan kepentingan mayoritas</label>
+                    <label class="option-label"><input type="radio" name="q13" value="C"> C. Demokrasi Pancasila menghormati hak minoritas dan mengutamakan kebersamaan</label>
+                    <label class="option-label"><input type="radio" name="q13" value="D"> D. Demokrasi Pancasila memberikan kekuasaan mutlak kepada pemimpin</label>
+                </div>
+                <div class="feedback" id="feedback13"><strong>Jawaban Benar: C</strong><br>Demokrasi Pancasila mengutamakan musyawarah mufakat yang menghormati hak semua pihak, termasuk minoritas, sesuai sila ke-4.</div>
+            </div>
+
+            <!-- Soal 14 -->
+            <div class="question-card" data-answer="B">
+                <div class="stimulus-box">
+                    <strong>Stimulus 14:</strong><br>
+                    Seorang siswa berprestasi dari keluarga miskin mendapat beasiswa untuk sekolah di luar negeri. Setelah lulus, ia memilih tidak kembali ke Indonesia dengan alasan karir lebih baik di luar negeri.
+                </div>
+                <div class="question-header">
+                    <div class="q-number">14</div>
+                    <div class="q-text">Berdasarkan konsep hak dan kewajiban warga negara, bagaimana penilaian terhadap keputusan siswa tersebut?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q14" value="A"> A. Keputusan benar karena setiap orang bebas memilih tempat kerja</label>
+                    <label class="option-label"><input type="radio" name="q14" value="B"> B. Keputusan kurang tepat karena ada kewajiban moral untuk mengabdi pada negara yang telah membiayai pendidikan</label>
+                    <label class="option-label"><input type="radio" name="q14" value="C"> C. Keputusan benar karena Indonesia tidak membutuhkan tenaga ahli</label>
+                    <label class="option-label"><input type="radio" name="q14" value="D"> D. Keputusan kurang tepat karena ia harus membayar kembali beasiswa saja</label>
+                </div>
+                <div class="feedback" id="feedback14"><strong>Jawaban Benar: B</strong><br>Selain hak mendapat pendidikan, ada kewajiban moral untuk mengabdi pada bangsa. Negara telah berinvestasi untuk SDM yang seharusnya berkontribusi kembali.</div>
+            </div>
+
+            <!-- Soal 15 -->
+            <div class="question-card" data-answer="D">
+                <div class="stimulus-box">
+                    <strong>Stimulus 15:</strong><br>
+                    Mahkamah Konstitusi membatalkan sebuah UU karena bertentangan dengan UUD 1945. Keputusan ini dikritik oleh sebagian politisi yang menganggap MK terlalu campur tangan dalam urusan legislatif.
+                </div>
+                <div class="question-header">
+                    <div class="q-number">15</div>
+                    <div class="q-text">Apa makna konstitusional dari keputusan MK tersebut?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q15" value="A"> A. MK melanggar prinsip pemisahan kekuasaan</label>
+                    <label class="option-label"><input type="radio" name="q15" value="B"> B. MK seharusnya tidak memiliki kewenangan judicial review</label>
+                    <label class="option-label"><input type="radio" name="q15" value="C"> C. Politisi benar karena UU adalah produk DPR yang sah</label>
+                    <label class="option-label"><input type="radio" name="q15" value="D"> D. MK melaksanakan fungsi pengawal konstitusi untuk memastikan UU sesuai UUD 1945</label>
+                </div>
+                <div class="feedback" id="feedback15"><strong>Jawaban Benar: D</strong><br>MK memiliki kewenangan judicial review untuk menguji UU terhadap UUD 1945. Ini adalah bagian dari checks and balances dalam sistem ketatanegaraan.</div>
+            </div>
+
+            <!-- Soal 16 -->
+            <div class="question-card" data-answer="A">
+                <div class="stimulus-box">
+                    <strong>Stimulus 16:</strong><br>
+                    Indonesia memiliki sistem hukum yang bersumber dari Pancasila. Namun, dalam praktiknya, masih banyak kasus ketidakadilan hukum, korupsi, dan pelanggaran HAM yang tidak terselesaikan dengan baik.
+                </div>
+                <div class="question-header">
+                    <div class="q-number">16</div>
+                    <div class="q-text">Apa yang menjadi tantangan utama dalam mewujudkan negara hukum berdasarkan Pancasila?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q16" value="A"> A. Kesenjangan antara norma hukum formal dengan praktik penegakan hukum di lapangan</label>
+                    <label class="option-label"><input type="radio" name="q16" value="B"> B. Pancasila tidak cocok sebagai dasar sistem hukum</label>
+                    <label class="option-label"><input type="radio" name="q16" value="C"> C. Indonesia tidak membutuhkan sistem hukum</label>
+                    <label class="option-label"><input type="radio" name="q16" value="D"> D. Hukum Indonesia sudah sempurna dan tidak perlu diperbaiki</label>
+                </div>
+                <div class="feedback" id="feedback16"><strong>Jawaban Benar: A</strong><br>Tantangan utama adalah kesenjangan (gap) antara norma hukum yang baik dengan praktik penegakan yang masih lemah akibat korupsi, intervensi politik, dan budaya hukum.</div>
+            </div>
+
+            <!-- Soal 17 -->
+            <div class="question-card" data-answer="C">
+                <div class="stimulus-box">
+                    <strong>Stimulus 17:</strong><br>
+                    Globalisasi membawa pengaruh budaya asing yang masuk melalui media sosial, film, dan musik. Sebagian generasi muda lebih mengenal budaya asing daripada budaya sendiri.
+                </div>
+                <div class="question-header">
+                    <div class="q-number">17</div>
+                    <div class="q-text">Bagaimana sikap yang tepat menurut nilai Pancasila dan Bhinneka Tunggal Ika dalam menghadapi globalisasi?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q17" value="A"> A. Menolak semua budaya asing untuk menjaga kemurnian budaya</label>
+                    <label class="option-label"><input type="radio" name="q17" value="B"> B. Menerima semua budaya asing tanpa filter</label>
+                    <label class="option-label"><input type="radio" name="q17" value="C"> C. Menyaring budaya asing yang sesuai nilai Pancasila sambil melestarikan budaya lokal</label>
+                    <label class="option-label"><input type="radio" name="q17" value="D"> D. Mengganti budaya lokal dengan budaya asing yang lebih modern</label>
+                </div>
+                <div class="feedback" id="feedback17"><strong>Jawaban Benar: C</strong><br>Sikap selektif dengan menyaring budaya asing yang sesuai nilai Pancasila sambil melestarikan dan mengembangkan budaya lokal adalah sikap yang tepat.</div>
+            </div>
+
+            <!-- Soal 18 -->
+            <div class="question-card" data-answer="B">
+                <div class="stimulus-box">
+                    <strong>Stimulus 18:</strong><br>
+                    Seorang pejabat negara menggunakan fasilitas negara untuk kepentingan pribadi dan keluarganya. Ia berargumen bahwa hal tersebut adalah "hak istimewa" karena jabatannya.
+                </div>
+                <div class="question-header">
+                    <div class="q-number">18</div>
+                    <div class="q-text">Berdasarkan Pasal 27 ayat (1) UUD 1945, bagaimana penilaian terhadap argumen pejabat tersebut?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q18" value="A"> A. Argumen benar karena pejabat memiliki hak istimewa</label>
+                    <label class="option-label"><input type="radio" name="q18" value="B"> B. Argumen salah karena semua warga negara sama kedudukannya di hadapan hukum</label>
+                    <label class="option-label"><input type="radio" name="q18" value="C"> C. Argumen benar karena pejabat sudah berjasa pada negara</label>
+                    <label class="option-label"><input type="radio" name="q18" value="D"> D. Argumen salah karena pejabat tidak boleh memiliki hak apapun</label>
+                </div>
+                <div class="feedback" id="feedback18"><strong>Jawaban Benar: B</strong><br>Pasal 27 ayat (1) menyatakan segala warga negara bersamaan kedudukannya di dalam hukum. Tidak ada hak istimewa bagi pejabat untuk menyalahgunakan fasilitas negara.</div>
+            </div>
+
+            <!-- Soal 19 -->
+            <div class="question-card" data-answer="D">
+                <div class="stimulus-box">
+                    <strong>Stimulus 19:</strong><br>
+                    Indonesia menghadapi ancaman radikalisme dan terorisme yang mengatasnamakan agama. Kelompok ini ingin mengubah dasar negara dari Pancasila menjadi ideologi mereka.
+                </div>
+                <div class="question-header">
+                    <div class="q-number">19</div>
+                    <div class="q-text">Mengapa Pancasila menjadi target serangan kelompok radikal tersebut?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q19" value="A"> A. Karena Pancasila adalah agama baru</label>
+                    <label class="option-label"><input type="radio" name="q19" value="B"> B. Karena Pancasila melarang semua agama</label>
+                    <label class="option-label"><input type="radio" name="q19" value="C"> C. Karena Pancasila dibuat oleh orang asing</label>
+                    <label class="option-label"><input type="radio" name="q19" value="D"> D. Karena Pancasila adalah dasar negara yang mempersatukan keberagaman, bertentangan dengan ideologi eksklusif mereka</label>
+                </div>
+                <div class="feedback" id="feedback19"><strong>Jawaban Benar: D</strong><br>Pancasila mempersatukan keberagaman (Bhinneka Tunggal Ika), sementara kelompok radikal ingin mendirikan negara berdasarkan ideologi eksklusif mereka yang tidak menerima perbedaan.</div>
+            </div>
+
+            <!-- Soal 20 -->
+            <div class="question-card" data-answer="A">
+                <div class="stimulus-box">
+                    <strong>Stimulus 20:</strong><br>
+                    Seorang warga negara menemukan korupsi besar-besaran di instansi pemerintah. Ia melapor ke KPK, namun mendapat ancaman dari pihak yang terlibat. Ia takut melaporkan karena khawatir dengan keselamatan keluarganya.
+                </div>
+                <div class="question-header">
+                    <div class="q-number">20</div>
+                    <div class="q-text">Berdasarkan hak dan kewajiban warga negara, apa yang seharusnya dilakukan dan dilindungi?</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q20" value="A"> A. Warga negara berhak mendapat perlindungan negara saat melaporkan korupsi sebagai bentuk pelaksanaan kewajiban membela negara</label>
+                    <label class="option-label"><input type="radio" name="q20" value="B"> B. Warga negara harus diam saja untuk keselamatan keluarga</label>
+                    <label class="option-label"><input type="radio" name="q20" value="C"> C. Warga negara tidak berhak melaporkan korupsi</label>
+                    <label class="option-label"><input type="radio" name="q20" value="D"> D. Warga negara harus menyelesaikan sendiri dengan cara main hakim sendiri</label>
+                </div>
+                <div class="feedback" id="feedback20"><strong>Jawaban Benar: A</strong><br>Melaporkan korupsi adalah bentuk pelaksanaan kewajiban membela negara dari korupsi. Negara wajib melindungi whistleblower sesuai UU Perlindungan Saksi dan Korban.</div>
+            </div>
+
+            <!-- BAGIAN B: PILIHAN GANDA KOMPLEKS -->
+            <div class="section-title">
+                <span>☑️ Bagian B: Pilihan Ganda Kompleks (Lebih dari satu jawaban benar)</span>
+                <span style="font-size: 0.9rem;">10 soal × 2 poin = 20</span>
+            </div>
+
+            <!-- Soal 21 -->
+            <div class="question-card" data-answer="A,B,D">
+                <div class="question-header">
+                    <div class="q-number">21</div>
+                    <div class="q-text">Manakah yang merupakan fungsi Pancasila sebagai dasar negara? (Pilih semua yang benar)</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="checkbox" name="q21" value="A"> A. Sumber dari segala sumber hukum negara</label>
+                    <label class="option-label"><input type="checkbox" name="q21" value="B"> B. Pandangan hidup bangsa Indonesia</label>
+                    <label class="option-label"><input type="checkbox" name="q21" value="C"> C. Alat untuk menindas kelompok minoritas</label>
+                    <label class="option-label"><input type="checkbox" name="q21" value="D"> D. Dasar penyelenggaraan pemerintahan negara</label>
+                    <label class="option-label"><input type="checkbox" name="q21" value="E"> E. Ideologi yang dapat diganti sewaktu-waktu</label>
+                </div>
+                <div class="feedback" id="feedback21"><strong>Jawaban Benar: A, B, D</strong><br>Pancasila berfungsi sebagai sumber hukum, pandangan hidup, dan dasar penyelenggaraan negara. Pancasila bukan alat penindas dan tidak dapat diganti karena merupakan kesepakatan luhur bangsa.</div>
+            </div>
+
+            <!-- Soal 22 -->
+            <div class="question-card" data-answer="A,C,D">
+                <div class="question-header">
+                    <div class="q-number">22</div>
+                    <div class="q-text">Manakah yang merupakan hak warga negara sesuai UUD 1945? (Pilih semua yang benar)</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="checkbox" name="q22" value="A"> A. Hak atas pendidikan (Pasal 31)</label>
+                    <label class="option-label"><input type="checkbox" name="q22" value="B"> B. Hak untuk tidak membayar pajak</label>
+                    <label class="option-label"><input type="checkbox" name="q22" value="C"> C. Hak atas pekerjaan dan penghidupan yang layak (Pasal 27)</label>
+                    <label class="option-label"><input type="checkbox" name="q22" value="D"> D. Hak memeluk agama dan beribadah (Pasal 29)</label>
+                    <label class="option-label"><input type="checkbox" name="q22" value="E"> E. Hak untuk melanggar hukum tanpa konsekuensi</label>
+                </div>
+                <div class="feedback" id="feedback22"><strong>Jawaban Benar: A, C, D</strong><br>Hak atas pendidikan, pekerjaan, dan beragama dijamin UUD 1945. Membayar pajak dan menaati hukum adalah kewajiban, bukan hak untuk dilanggar.</div>
+            </div>
+
+            <!-- Soal 23 -->
+            <div class="question-card" data-answer="B,C,D">
+                <div class="question-header">
+                    <div class="q-number">23</div>
+                    <div class="q-text">Manakah yang merupakan contoh pengamalan Bhinneka Tunggal Ika? (Pilih semua yang benar)</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="checkbox" name="q23" value="A"> A. Hanya berteman dengan suku yang sama</label>
+                    <label class="option-label"><input type="checkbox" name="q23" value="B"> B. Menghormati teman yang berbeda agama saat beribadah</label>
+                    <label class="option-label"><input type="checkbox" name="q23" value="C"> C. Melestarikan budaya daerah sambil menghargai budaya lain</label>
+                    <label class="option-label"><input type="checkbox" name="q23" value="D"> D. Bekerja sama dalam tim yang beragam suku dan agama</label>
+                    <label class="option-label"><input type="checkbox" name="q23" value="E"> E. Menolak pernikahan antar suku</label>
+                </div>
+                <div class="feedback" id="feedback23"><strong>Jawaban Benar: B, C, D</strong><br>Bhinneka Tunggal Ika diamalkan dengan menghormati perbedaan, melestarikan budaya sambil menghargai budaya lain, dan bekerja sama dalam keberagaman.</div>
+            </div>
+
+            <!-- Soal 24 -->
+            <div class="question-card" data-answer="A,B,C">
+                <div class="question-header">
+                    <div class="q-number">24</div>
+                    <div class="q-text">Manakah yang merupakan kewajiban warga negara sesuai UUD 1945? (Pilih semua yang benar)</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="checkbox" name="q24" value="A"> A. Menjunjung hukum dan pemerintahan (Pasal 27)</label>
+                    <label class="option-label"><input type="checkbox" name="q24" value="B"> B. Ikut serta dalam pembelaan negara (Pasal 27, 30)</label>
+                    <label class="option-label"><input type="checkbox" name="q24" value="C"> C. Mengikuti pendidikan dasar (Pasal 31)</label>
+                    <label class="option-label"><input type="checkbox" name="q24" value="D"> D. Memilih agama sesuai keinginan pemerintah</label>
+                    <label class="option-label"><input type="checkbox" name="q24" value="E"> E. Menyerahkan semua hak milik kepada negara</label>
+                </div>
+                <div class="feedback" id="feedback24"><strong>Jawaban Benar: A, B, C</strong><br>Menjunjung hukum, bela negara, dan pendidikan dasar adalah kewajiban konstitusional. Kebebasan beragama dilindungi dan hak milik dilindungi (Pasal 28).</div>
+            </div>
+
+            <!-- Soal 25 -->
+            <div class="question-card" data-answer="A,C,D">
+                <div class="question-header">
+                    <div class="q-number">25</div>
+                    <div class="q-text">Manakah yang merupakan ciri negara kesatuan (NKRI)? (Pilih semua yang benar)</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="checkbox" name="q25" value="A"> A. Kedaulatan tidak terbagi kepada negara bagian</label>
+                    <label class="option-label"><input type="checkbox" name="q25" value="B"> B. Setiap daerah memiliki konstitusi sendiri</label>
+                    <label class="option-label"><input type="checkbox" name="q25" value="C"> C. Pemerintah pusat memiliki kedaulatan ke dalam dan ke luar</label>
+                    <label class="option-label"><input type="checkbox" name="q25" value="D"> D. Hanya ada satu UUD untuk seluruh wilayah</label>
+                    <label class="option-label"><input type="checkbox" name="q25" value="E"> E. Daerah dapat memisahkan diri kapan saja</label>
+                </div>
+                <div class="feedback" id="feedback25"><strong>Jawaban Benar: A, C, D</strong><br>Negara kesatuan memiliki kedaulatan tidak terbagi, satu UUD, dan pemerintah pusat berdaulat. Daerah tidak memiliki konstitusi sendiri dan tidak dapat memisahkan diri.</div>
+            </div>
+
+            <!-- Soal 26 -->
+            <div class="question-card" data-answer="B,C,D">
+                <div class="question-header">
+                    <div class="q-number">26</div>
+                    <div class="q-text">Manakah yang merupakan pelanggaran hak asasi manusia? (Pilih semua yang benar)</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="checkbox" name="q26" value="A"> A. Menegakkan hukum terhadap penjahat</label>
+                    <label class="option-label"><input type="checkbox" name="q26" value="B"> B. Penyiksaan terhadap tahanan</label>
+                    <label class="option-label"><input type="checkbox" name="q26" value="C"> C. Diskriminasi berdasarkan suku dan agama</label>
+                    <label class="option-label"><input type="checkbox" name="q26" value="D"> D. Pembatasan kebebasan berpendapat secara sewenang-wenang</label>
+                    <label class="option-label"><input type="checkbox" name="q26" value="E"> E. Menangkap koruptor sesuai prosedur hukum</label>
+                </div>
+                <div class="feedback" id="feedback26"><strong>Jawaban Benar: B, C, D</strong><br>Penyiksaan, diskriminasi, dan pembatasan kebebasan sewenang-wenang adalah pelanggaran HAM. Penegakan hukum yang prosedural bukan pelanggaran HAM.</div>
+            </div>
+
+            <!-- Soal 27 -->
+            <div class="question-card" data-answer="A,B,D">
+                <div class="question-header">
+                    <div class="q-number">27</div>
+                    <div class="q-text">Manakah yang merupakan nilai-nilai yang terkandung dalam sila ke-4 Pancasila? (Pilih semua yang benar)</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="checkbox" name="q27" value="A"> A. Musyawarah mufakat</label>
+                    <label class="option-label"><input type="checkbox" name="q27" value="B"> B. Menghargai pendapat orang lain</label>
+                    <label class="option-label"><input type="checkbox" name="q27" value="C"> C. Keputusan mayoritas mutlak tanpa pertimbangan minoritas</label>
+                    <label class="option-label"><input type="checkbox" name="q27" value="D"> D. Kebijaksanaan dalam pengambilan keputusan</label>
+                    <label class="option-label"><input type="checkbox" name="q27" value="E"> E. Pemaksaan kehendak kepada orang lain</label>
+                </div>
+                <div class="feedback" id="feedback27"><strong>Jawaban Benar: A, B, D</strong><br>Sila ke-4 mengandung nilai musyawarah mufakat, menghargai pendapat, dan kebijaksanaan. Bukan keputusan mayoritas mutlak atau pemaksaan kehendak.</div>
+            </div>
+
+            <!-- Soal 28 -->
+            <div class="question-card" data-answer="A,C,D">
+                <div class="question-header">
+                    <div class="q-number">28</div>
+                    <div class="q-text">Manakah yang merupakan contoh pelaksanaan hak dan kewajiban secara seimbang? (Pilih semua yang benar)</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="checkbox" name="q28" value="A"> A. Menggunakan hak pilih dalam pemilu sambil menghormati hasil pemilu</label>
+                    <label class="option-label"><input type="checkbox" name="q28" value="B"> B. Menuntut hak tanpa melaksanakan kewajiban</label>
+                    <label class="option-label"><input type="checkbox" name="q28" value="C"> C. Mendapat pendidikan sambil belajar dengan rajin</label>
+                    <label class="option-label"><input type="checkbox" name="q28" value="D"> D. Mendapat perlindungan hukum sambil menaati hukum</label>
+                    <label class="option-label"><input type="checkbox" name="q28" value="E"> E. Melaksanakan kewajiban tanpa menuntut hak</label>
+                </div>
+                <div class="feedback" id="feedback28"><strong>Jawaban Benar: A, C, D</strong><br>Keseimbangan hak dan kewajiban terlihat saat menggunakan hak sambil menghormati kewajiban terkait. Menuntut hak tanpa kewajiban atau sebaliknya tidak seimbang.</div>
+            </div>
+
+            <!-- Soal 29 -->
+            <div class="question-card" data-answer="B,C,D">
+                <div class="question-header">
+                    <div class="q-number">29</div>
+                    <div class="q-text">Manakah yang merupakan tantangan dalam pelaksanaan demokrasi Pancasila? (Pilih semua yang benar)</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="checkbox" name="q29" value="A"> A. Musyawarah mufakat yang menghormati semua pihak</label>
+                    <label class="option-label"><input type="checkbox" name="q29" value="B"> B. Politik uang dalam pemilu</label>
+                    <label class="option-label"><input type="checkbox" name="q29" value="C"> C. Hoaks dan ujaran kebencian di media sosial</label>
+                    <label class="option-label"><input type="checkbox" name="q29" value="D"> D. Golput (tidak menggunakan hak pilih)</label>
+                    <label class="option-label"><input type="checkbox" name="q29" value="E"> E. Partisipasi aktif dalam musyawarah</label>
+                </div>
+                <div class="feedback" id="feedback29"><strong>Jawaban Benar: B, C, D</strong><br>Politik uang, hoaks, dan golput adalah tantangan demokrasi. Musyawarah mufakat dan partisipasi aktif adalah nilai positif demokrasi Pancasila.</div>
+            </div>
+
+            <!-- Soal 30 -->
+            <div class="question-card" data-answer="A,B,C">
+                <div class="question-header">
+                    <div class="q-number">30</div>
+                    <div class="q-text">Manakah yang merupakan upaya memperkuat NKRI? (Pilih semua yang benar)</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="checkbox" name="q30" value="A"> A. Membangun infrastruktur di daerah terpencil</label>
+                    <label class="option-label"><input type="checkbox" name="q30" value="B"> B. Mengembangkan ekonomi daerah untuk mengurangi kesenjangan</label>
+                    <label class="option-label"><input type="checkbox" name="q30" value="C"> C. Memperkuat rasa nasionalisme melalui pendidikan</label>
+                    <label class="option-label"><input type="checkbox" name="q30" value="D"> D. Memberikan otonomi penuh tanpa pengawasan pusat</label>
+                    <label class="option-label"><input type="checkbox" name="q30" value="E"> E. Memisahkan daerah yang tidak sejalan dengan pusat</label>
+                </div>
+                <div class="feedback" id="feedback30"><strong>Jawaban Benar: A, B, C</strong><br>Membangun infrastruktur, mengembangkan ekonomi daerah, dan pendidikan nasionalisme memperkuat NKRI. Otonomi penuh tanpa pengawasan dan pemisahan daerah melemahkan NKRI.</div>
+            </div>
+
+            <!-- BAGIAN C: BENAR/SALAH -->
+            <div class="section-title">
+                <span>✓✗ Bagian C: Benar atau Salah</span>
+                <span style="font-size: 0.9rem;">5 soal × 2 poin = 10</span>
+            </div>
+
+            <!-- Soal 31 -->
+            <div class="question-card" data-answer="BENAR">
+                <div class="question-header">
+                    <div class="q-number">31</div>
+                    <div class="q-text">Pancasila sebagai ideologi terbuka berarti nilai dasar Pancasila dapat disesuaikan dengan perkembangan zaman tanpa mengubah esensinya.</div>
+                </div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q31" value="BENAR"> BENAR</label>
+                    <label class="tf-option"><input type="radio" name="q31" value="SALAH"> SALAH</label>
+                </div>
+                <div class="feedback" id="feedback31"><strong>Jawaban Benar: BENAR</strong><br>Pancasila sebagai ideologi terbuka memungkinkan penjabaran nilai sesuai perkembangan zaman, namun nilai dasar (ketuhanan, kemanusiaan, persatuan, kerakyatan, keadilan) tidak dapat diubah.</div>
+            </div>
+
+            <!-- Soal 32 -->
+            <div class="question-card" data-answer="SALAH">
+                <div class="question-header">
+                    <div class="q-number">32</div>
+                    <div class="q-text">UUD 1945 dapat diubah oleh presiden tanpa persetujuan DPR dan MPR.</div>
+                </div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q32" value="BENAR"> BENAR</label>
+                    <label class="tf-option"><input type="radio" name="q32" value="SALAH"> SALAH</label>
+                </div>
+                <div class="feedback" id="feedback32"><strong>Jawaban Benar: SALAH</strong><br>Perubahan UUD 1945 (amandemen) harus melalui proses legislasi di MPR dengan persetujuan DPR, bukan keputusan presiden semata.</div>
+            </div>
+
+            <!-- Soal 33 -->
+            <div class="question-card" data-answer="BENAR">
+                <div class="question-header">
+                    <div class="q-number">33</div>
+                    <div class="q-text">Hak dan kewajiban warga negara bersifat timbal balik; seseorang tidak dapat menuntut hak tanpa melaksanakan kewajiban.</div>
+                </div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q33" value="BENAR"> BENAR</label>
+                    <label class="tf-option"><input type="radio" name="q33" value="SALAH"> SALAH</label>
+                </div>
+                <div class="feedback" id="feedback33"><strong>Jawaban Benar: BENAR</strong><br>Hak dan kewajiban bersifat timbal balik dan tidak dapat dipisahkan. Pelaksanaan kewajiban melahirkan hak, dan pemenuhan hak memerlukan pelaksanaan kewajiban.</div>
+            </div>
+
+            <!-- Soal 34 -->
+            <div class="question-card" data-answer="SALAH">
+                <div class="question-header">
+                    <div class="q-number">34</div>
+                    <div class="q-text">Bhinneka Tunggal Ika hanya berlaku untuk perbedaan suku dan budaya, tidak termasuk perbedaan agama.</div>
+                </div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q34" value="BENAR"> BENAR</label>
+                    <label class="tf-option"><input type="radio" name="q34" value="SALAH"> SALAH</label>
+                </div>
+                <div class="feedback" id="feedback34"><strong>Jawaban Benar: SALAH</strong><br>Bhinneka Tunggal Ika mencakup semua bentuk keberagaman: suku, budaya, bahasa, agama, ras, dan golongan. Perbedaan agama juga dilindungi dalam semboyan ini.</div>
+            </div>
+
+            <!-- Soal 35 -->
+            <div class="question-card" data-answer="BENAR">
+                <div class="question-header">
+                    <div class="q-number">35</div>
+                    <div class="q-text">NKRI adalah bentuk negara final yang tidak dapat diubah menjadi negara federasi atau bentuk lain.</div>
+                </div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q35" value="BENAR"> BENAR</label>
+                    <label class="tf-option"><input type="radio" name="q35" value="SALAH"> SALAH</label>
+                </div>
+                <div class="feedback" id="feedback35"><strong>Jawaban Benar: BENAR</strong><br>NKRI adalah bentuk negara final sesuai kesepakatan para pendiri bangsa dan telah dikukuhkan dalam UUD 1945. Perubahan bentuk negara bertentangan dengan cita-cita proklamasi.</div>
+            </div>
+
+            <!-- BAGIAN D: MENJODOHKAN -->
+            <div class="section-title">
+                <span>🔗 Bagian D: Menjodohkan</span>
+                <span style="font-size: 0.9rem;">5 soal × 2 poin = 10</span>
+            </div>
+
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="q-number">36-40</div>
+                    <div class="q-text">Jodohkan pernyataan di sebelah kiri dengan jawaban yang tepat di sebelah kanan!</div>
+                </div>
+                
+                <div class="matching-container">
+                    <div class="matching-item" data-match="B">
+                        <strong>36.</strong> Pasal 27 ayat (1) UUD 1945
+                        <select name="match36">
+                            <option value="">Pilih jawaban...</option>
+                            <option value="A">Hak atas pendidikan</option>
+                            <option value="B">Kesamaan kedudukan dalam hukum</option>
+                            <option value="C">Kemerdekaan beragama</option>
+                            <option value="D">Hak atas pekerjaan</option>
+                            <option value="E">Kewajiban bela negara</option>
+                        </select>
+                    </div>
+                    
+                    <div class="matching-item" data-match="D">
+                        <strong>37.</strong> Pasal 27 ayat (2) UUD 1945
+                        <select name="match37">
+                            <option value="">Pilih jawaban...</option>
+                            <option value="A">Kesamaan kedudukan dalam hukum</option>
+                            <option value="B">Kewajiban bela negara</option>
+                            <option value="C">Kemerdekaan beragama</option>
+                            <option value="D">Hak atas pekerjaan yang layak</option>
+                            <option value="E">Hak atas pendidikan</option>
+                        </select>
+                    </div>
+                    
+                    <div class="matching-item" data-match="C">
+                        <strong>38.</strong> Pasal 29 ayat (2) UUD 1945
+                        <select name="match38">
+                            <option value="">Pilih jawaban...</option>
+                            <option value="A">Hak atas pekerjaan</option>
+                            <option value="B">Kesamaan kedudukan dalam hukum</option>
+                            <option value="C">Kemerdekaan memeluk agama</option>
+                            <option value="D">Kewajiban bela negara</option>
+                            <option value="E">Hak atas pendidikan</option>
+                        </select>
+                    </div>
+                    
+                    <div class="matching-item" data-match="A">
+                        <strong>39.</strong> Pasal 31 ayat (1) UUD 1945
+                        <select name="match39">
+                            <option value="">Pilih jawaban...</option>
+                            <option value="A">Hak mendapat pendidikan</option>
+                            <option value="B">Kewajiban bela negara</option>
+                            <option value="C">Kesamaan kedudukan dalam hukum</option>
+                            <option value="D">Kemerdekaan beragama</option>
+                            <option value="E">Hak atas pekerjaan</option>
+                        </select>
+                    </div>
+                    
+                    <div class="matching-item" data-match="E">
+                        <strong>40.</strong> Pasal 30 ayat (1) UUD 1945
+                        <select name="match40">
+                            <option value="">Pilih jawaban...</option>
+                            <option value="A">Hak atas pendidikan</option>
+                            <option value="B">Kemerdekaan beragama</option>
+                            <option value="C">Hak atas pekerjaan</option>
+                            <option value="D">Kesamaan kedudukan dalam hukum</option>
+                            <option value="E">Kewajiban ikut serta dalam pertahanan negara</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="feedback" id="feedbackMatching"><strong>Kunci Jawaban:</strong><br>36-B (Pasal 27 ayat 1: Kesamaan kedudukan dalam hukum)<br>37-D (Pasal 27 ayat 2: Hak atas pekerjaan yang layak)<br>38-C (Pasal 29 ayat 2: Kemerdekaan memeluk agama)<br>39-A (Pasal 31 ayat 1: Hak mendapat pendidikan)<br>40-E (Pasal 30 ayat 1: Kewajiban ikut serta dalam pertahanan negara)</div>
+            </div>
+
+            <div class="btn-container">
+                <button type="button" class="btn btn-primary" onclick="submitQuiz()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+                <button type="button" class="btn btn-secondary" onclick="resetQuiz()">🔄 MULAI ULANG</button>
+            </div>
+        </form>
+
+        <div class="result-panel" id="resultPanel">
+            <h2>🏆 Hasil Ujian Tengah Semester</h2>
+            <div class="final-score" id="finalScoreDisplay">0/100</div>
+            <p id="resultMessage" style="margin: 1rem 0; color: #4a5568;"></p>
+            <div class="score-dashboard" style="margin-top: 1.5rem;">
+                <div class="score-item">
+                    <div class="label">👤 Nama</div>
+                    <div class="value" id="resName" style="font-size: 1rem;">-</div>
+                </div>
+                <div class="score-item">
+                    <div class="label">🆔 NIS</div>
+                    <div class="value" id="resNIS" style="font-size: 1rem;">-</div>
+                </div>
+                <div class="score-item">
+                    <div class="label">📚 Kelas</div>
+                    <div class="value" id="resClass" style="font-size: 1rem;">-</div>
+                </div>
+            </div>
+            <div class="btn-container" style="margin-top: 2rem;">
+                <button class="btn btn-secondary" onclick="window.print()">📥 UNDUH PDF (Print)</button>
+                <button class="btn btn-secondary" onclick="downloadScore()">📄 UNDUH SKOR (TXT)</button>
+                <a href="4.html" class="btn btn-primary">Lanjut ke Bab 4 →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Hildawati, S.Pd.</strong> · MTsN 6 Agam</p>
+        <p>© 2026 · PKn Kelas 9 · Ujian Tengah Semester</p>
+        <p>Email: hildawati.lasi@gmail.com</p>
+    </footer>
+
+    <script>
+        document.getElementById('examDate').valueAsDate = new Date();
+
+        function submitQuiz() {
+            const name = document.getElementById('studentName').value.trim();
+            const nis = document.getElementById('studentNIS').value.trim();
+            const kelas = document.getElementById('studentClass').value;
+
+            if (!name || !nis || !kelas) {
+                alert('⚠️ Harap lengkapi Nama Lengkap, NIS, dan Kelas terlebih dahulu!');
+                return;
+            }
+
+            let scorePG = 0;
+            let scoreComplex = 0;
+            let scoreTF = 0;
+            let scoreMatch = 0;
+
+            // Check PG HOTS (Soal 1-20)
+            for (let i = 1; i <= 20; i++) {
+                const cards = document.querySelectorAll('.question-card[data-answer]');
+                const card = cards[i - 1];
+                const correctAnswer = card.getAttribute('data-answer');
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const options = card.querySelectorAll('.option-label');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect');
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    }
+                    if (selected && input.value === selected.value && input.value !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                    input.disabled = true;
+                });
+
+                if (selected && selected.value === correctAnswer) {
+                    scorePG += 2;
+                }
+            }
+
+            // Check PG Kompleks (Soal 21-30)
+            for (let i = 21; i <= 30; i++) {
+                const cards = document.querySelectorAll('.question-card[data-answer]');
+                const card = cards[i - 1];
+                const correctAnswers = card.getAttribute('data-answer').split(',');
+                const selected = Array.from(document.querySelectorAll(`input[name="q${i}"]:checked`)).map(cb => cb.value);
+                const options = card.querySelectorAll('.option-label');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect');
+                    if (correctAnswers.includes(input.value)) {
+                        opt.classList.add('correct');
+                    }
+                    if (selected.includes(input.value) && !correctAnswers.includes(input.value)) {
+                        opt.classList.add('incorrect');
+                    }
+                    input.disabled = true;
+                });
+
+                const isCorrect = selected.length === correctAnswers.length && selected.every(ans => correctAnswers.includes(ans));
+                if (isCorrect) {
+                    scoreComplex += 2;
+                }
+            }
+
+            // Check Benar/Salah (Soal 31-35)
+            for (let i = 31; i <= 35; i++) {
+                const cards = document.querySelectorAll('.question-card[data-answer]');
+                const card = cards[i - 1];
+                const correctAnswer = card.getAttribute('data-answer');
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const options = card.querySelectorAll('.tf-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect');
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    }
+                    if (selected && input.value === selected.value && input.value !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                    input.disabled = true;
+                });
+
+                if (selected && selected.value === correctAnswer) {
+                    scoreTF += 2;
+                }
+            }
+
+            // Check Menjodohkan (Soal 36-40)
+            for (let i = 36; i <= 40; i++) {
+                const select = document.querySelector(`select[name="match${i}"]`);
+                const card = select.closest('.matching-item');
+                const correctAnswer = card.getAttribute('data-match');
+                const selected = select.value;
+
+                card.classList.remove('correct', 'incorrect');
+                if (selected === correctAnswer) {
+                    card.classList.add('correct');
+                    scoreMatch += 2;
+                } else {
+                    card.classList.add('incorrect');
+                }
+                select.disabled = true;
+            }
+
+            // Show feedbacks
+            for (let i = 1; i <= 35; i++) {
+                const feedback = document.getElementById(`feedback${i}`);
+                if (feedback) feedback.style.display = 'block';
+            }
+            document.getElementById('feedbackMatching').style.display = 'block';
+
+            const totalScore = scorePG + scoreComplex + scoreTF + scoreMatch;
+
+            // Update UI
+            document.getElementById('scorePG').textContent = `${scorePG}/40`;
+            document.getElementById('scoreComplex').textContent = `${scoreComplex}/20`;
+            document.getElementById('scoreTF').textContent = `${scoreTF}/10`;
+            document.getElementById('scoreMatch').textContent = `${scoreMatch}/10`;
+            document.getElementById('scoreTotal').textContent = `${totalScore}/100`;
+            
+            document.getElementById('finalScoreDisplay').textContent = `${totalScore}/100`;
+            document.getElementById('resName').textContent = name;
+            document.getElementById('resNIS').textContent = nis;
+            document.getElementById('resClass').textContent = kelas;
+
+            let message = '';
+            if (totalScore >= 85) message = ' Luar Biasa! Pemahaman Anda tentang Pancasila, UUD 1945, dan kewarganegaraan sangat baik!';
+            else if (totalScore >= 70) message = '👍 Bagus! Anda telah memahami sebagian besar materi. Pelajari kembali bagian yang belum tepat.';
+            else if (totalScore >= 60) message = '📚 Cukup baik. Silakan baca kembali materi Bab 1 dan 2 untuk memperkuat pemahaman.';
+            else message = ' Perlu belajar lebih giat. Baca ulang materi dan coba lagi!';
+            
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultPanel').style.display = 'block';
+
+            document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            if (confirm('Yakin ingin mengulang ujian? Semua jawaban akan dihapus.')) {
+                document.getElementById('quizForm').reset();
+                document.querySelectorAll('.option-label, .tf-option').forEach(opt => opt.classList.remove('correct', 'incorrect'));
+                document.querySelectorAll('.matching-item').forEach(item => item.classList.remove('correct', 'incorrect'));
+                document.querySelectorAll('.feedback').forEach(f => f.style.display = 'none');
+                document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(r => r.disabled = false);
+                document.querySelectorAll('select').forEach(s => s.disabled = false);
+                document.getElementById('resultPanel').style.display = 'none';
+                document.getElementById('scorePG').textContent = '0/40';
+                document.getElementById('scoreComplex').textContent = '0/20';
+                document.getElementById('scoreTF').textContent = '0/10';
+                document.getElementById('scoreMatch').textContent = '0/10';
+                document.getElementById('scoreTotal').textContent = '0/100';
+                document.getElementById('examDate').valueAsDate = new Date();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function downloadScore() {
+            const name = document.getElementById('studentName').value;
+            const nis = document.getElementById('studentNIS').value;
+            const kelas = document.getElementById('studentClass').value;
+            const pg = document.getElementById('scorePG').textContent;
+            const complex = document.getElementById('scoreComplex').textContent;
+            const tf = document.getElementById('scoreTF').textContent;
+            const match = document.getElementById('scoreMatch').textContent;
+            const total = document.getElementById('scoreTotal').textContent;
+            const date = document.getElementById('examDate').value;
+            
+            const content = `HASIL UJIAN TENGAH SEMESTER - PKN KELAS 9\n========================================\nNama: ${name}\nNIS: ${nis}\nKelas: ${kelas}\nTanggal: ${date}\n\n📊 RINCIAN SKOR:\n- PG HOTS: ${pg}\n- PG Kompleks: ${complex}\n- Benar/Salah: ${tf}\n- Menjodohkan: ${match}\n\n🏆 TOTAL SKOR: ${total}\n\nMateri: Bab 1 (Pancasila, UUD 1945, Bhinneka Tunggal Ika, NKRI) & Bab 2 (Hak & Kewajiban Warga Negara)\n\nTerima kasih telah mengerjakan!`;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Hasil_UTS_PKn_Kelas9_${name.replace(/\s+/g, '_')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>

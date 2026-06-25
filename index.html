@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKn Kelas 9 — Hildawati, S.Pd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #764ba2;
+        }
+        
+        #hero {
+            margin-top: 60px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+        
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        #hero .author {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        #hero .school {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        #hero .edition {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+        }
+        
+        .tagline {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            font-size: 1.2rem;
+            color: white;
+            font-style: italic;
+        }
+        
+        .info-box {
+            background: white;
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+        
+        .info-item h3 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-item p {
+            color: #666;
+        }
+        
+        .topics {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .topic {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        #chapters {
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        
+        #chapters h2 {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        #chapters .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 3rem;
+        }
+        
+        .chapter-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .chapter-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .chapter-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .chapter-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+        
+        .chapter-title {
+            flex: 1;
+        }
+        
+        .chapter-title h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .chapter-title .category {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .chapter-desc {
+            color: #666;
+            margin-bottom: 1rem;
+            padding-left: 65px;
+        }
+        
+        .chapter-link {
+            display: inline-block;
+            padding-left: 65px;
+        }
+        
+        .chapter-link a {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+        
+        .chapter-link a:hover {
+            opacity: 0.9;
+        }
+        
+        #about {
+            background: white;
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        #about h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .author-info {
+            margin: 2rem 0;
+        }
+        
+        .author-info .name {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-info .title {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-info .school {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .author-info .email {
+            color: #764ba2;
+            font-weight: 600;
+        }
+        
+        .quote {
+            max-width: 700px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            font-style: italic;
+            color: #555;
+        }
+        
+        footer {
+            background: rgba(0,0,0,0.3);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 2rem 0;
+            color: white;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#chapters">Daftar Bab</a></li>
+            <li><a href="#about">Penulis</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <h1>PKn KELAS 9</h1>
+        <p class="author">oleh Hildawati, S.Pd</p>
+        <p class="school">MTsN 6 Agam</p>
+        <p class="edition">Edisi Premium · 2026</p>
+        
+        <div class="tagline">
+            "Membentuk warga negara yang cerdas, berkarakter, dan bertanggung jawab dalam kehidupan berbangsa dan bernegara"
+        </div>
+    </section>
+
+    <div class="info-box">
+        <div class="info-grid">
+            <div class="info-item">
+                <h3>5</h3>
+                <p>Bab Lengkap</p>
+            </div>
+            <div class="info-item">
+                <h3>MTsN 6 Agam</h3>
+                <p>Sekolah</p>
+            </div>
+            <div class="info-item">
+                <h3>Digital</h3>
+                <p>Format · Interaktif</p>
+            </div>
+        </div>
+        
+        <div class="topics">
+            <div class="topic">Pancasila</div>
+            <div class="topic">Hak & Kewajiban</div>
+            <div class="topic">Demokrasi</div>
+        </div>
+    </div>
+
+    <div class="divider">✦  ✦</div>
+
+    <section id="chapters">
+        <h2>Daftar Isi</h2>
+        <p class="subtitle">Lima Bab Perjalanan Membangun Karakter Bangsa</p>
+        
+        <div class="chapter-list">
+            <div class="chapter-item">
+                <div class="chapter-header">
+                    <div class="chapter-number">01</div>
+                    <div class="chapter-title">
+                        <h3>Hubungan Pancasila dengan UUD NRI Tahun 1945, Bhinneka Tunggal Ika, dan NKRI</h3>
+                        <span class="category">Dasar Negara</span>
+                    </div>
+                </div>
+                <p class="chapter-desc">
+                    Memahami keterkaitan fundamental antara Pancasila sebagai dasar negara dengan konstitusi, semboyan persatuan, dan bentuk negara kesatuan — pondasi utama kehidupan berbangsa.
+                </p>
+                <div class="chapter-link">
+                    <a href="1.html" target="_blank">Mulai Bab 1 ↗</a>
+                </div>
+            </div>
+
+            <div class="chapter-item">
+                <div class="chapter-header">
+                    <div class="chapter-number">02</div>
+                    <div class="chapter-title">
+                        <h3>Hak dan Kewajiban Warga Negara</h3>
+                        <span class="category">Kewarganegaraan</span>
+                    </div>
+                </div>
+                <p class="chapter-desc">
+                    Menjelajahi keseimbangan antara hak yang harus diperoleh dan kewajiban yang harus dilaksanakan sebagai warga negara — mewujudkan keadilan dan tanggung jawab dalam masyarakat demokratis.
+                </p>
+                <div class="chapter-link">
+                    <a href="2.html" target="_blank">Mulai Bab 2 ↗</a>
+                </div>
+            </div>
+
+            <div class="chapter-item">
+                <div class="chapter-header">
+                    <div class="chapter-number">03</div>
+                    <div class="chapter-title">
+                        <h3>Ujian Tengah Semester (UTS)</h3>
+                        <span class="category">Evaluasi</span>
+                    </div>
+                </div>
+                <p class="chapter-desc">
+                    Evaluasi komprehensif materi Bab 1 dan 2 — mengukur pemahaman tentang dasar negara, hak dan kewajiban warga negara, serta kemampuan analisis terhadap kasus-kasus kewarganegaraan.
+                </p>
+                <div class="chapter-link">
+                    <a href="3.html" target="_blank">Kerjakan UTS ↗</a>
+                </div>
+            </div>
+
+            <div class="chapter-item">
+                <div class="chapter-header">
+                    <div class="chapter-number">04</div>
+                    <div class="chapter-title">
+                        <h3>Kemerdekaan Berpendapat Warga Negara pada Era Keterbukaan Informasi</h3>
+                        <span class="category">Demokrasi & Informasi</span>
+                    </div>
+                </div>
+                <p class="chapter-desc">
+                    Mengeksplorasi kebebasan berpendapat di era digital — memahami batasan etis dan legal, peran media, serta tanggung jawab warga negara dalam menyampaikan aspirasi secara bijak dan bertanggung jawab.
+                </p>
+                <div class="chapter-link">
+                    <a href="4.html" target="_blank">Mulai Bab 4 ↗</a>
+                </div>
+            </div>
+
+            <div class="chapter-item">
+                <div class="chapter-header">
+                    <div class="chapter-number">05</div>
+                    <div class="chapter-title">
+                        <h3>Ujian Akhir Semester (UAS)</h3>
+                        <span class="category">Evaluasi Akhir</span>
+                    </div>
+                </div>
+                <p class="chapter-desc">
+                    Evaluasi menyeluruh seluruh materi semester — puncak pembelajaran yang menguji kompetensi pengetahuan, sikap, dan keterampilan sebagai warga negara yang baik.
+                </p>
+                <div class="chapter-link">
+                    <a href="5.html" target="_blank">Kerjakan UAS ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>Tentang Penulis</h2>
+        
+        <div class="author-info">
+            <div class="name">Hildawati, S.Pd</div>
+            <div class="title">Pendidik & Penulis</div>
+            <div class="school">MTsN 6 Agam</div>
+            <div class="email">hildawati.lasi@gmail.com</div>
+        </div>
+
+        <div class="quote">
+            "Pendidikan Kewarganegaraan bukan sekadar transfer pengetahuan, melainkan proses pembentukan karakter dan kesadaran berbangsa yang akan menjadi bekal generasi muda dalam membangun Indonesia yang lebih baik."
+        </div>
+
+        <p style="color: #666; max-width: 700px; margin: 2rem auto; line-height: 1.8;">
+            Buku ini disusun dengan harapan dapat menjadi panduan belajar yang komprehensif bagi siswa kelas 9 dalam memahami hak dan kewajiban sebagai warga negara. Setiap bab dirancang untuk mengembangkan kemampuan berpikir kritis, sikap demokratis, dan tanggung jawab sosial dalam kehidupan bermasyarakat, berbangsa, dan bernegara.
+        </p>
+    </section>
+
+    <footer>
+        <p><strong>H · LASI</strong></p>
+        <p>© 2026 Hildawati, S.Pd — MTsN 6 Agam</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+            Dedicated to building better citizens through quality civic education.
+        </p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 1 | PKn Kelas 9 - Hildawati, S.Pd</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .top-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .top-bar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: opacity 0.3s;
+        }
+        .top-bar a:hover { opacity: 0.8; }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        .header-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-top: 5px solid #667eea;
+        }
+        .header-card .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .header-card h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .header-card .subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        .score-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .score-item {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .score-item .label { font-size: 0.85rem; color: #718096; }
+        .score-item .value { font-size: 1.5rem; font-weight: bold; color: #667eea; }
+
+        .identity-form {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        .identity-form h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0 1.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-left: 4px solid #667eea;
+        }
+        .question-card:hover { transform: translateY(-2px); }
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .q-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .q-text { font-size: 1.1rem; font-weight: 600; color: #2d3748; }
+        
+        .options { margin-left: 3.2rem; }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            background: #f7fafc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .option-label:hover { background: #edf2f7; }
+        .option-label input { margin-right: 1rem; transform: scale(1.2); }
+        .option-label.correct { background: #c6f6d5; border-color: #48bb78; }
+        .option-label.incorrect { background: #fed7d7; border-color: #f56565; }
+
+        .essay-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            margin-top: 1rem;
+        }
+        .essay-textarea:focus { outline: none; border-color: #667eea; }
+        .word-count { text-align: right; font-size: 0.85rem; color: #718096; margin-top: 0.5rem; }
+
+        .model-answer {
+            display: none;
+            margin-top: 1rem;
+            padding: 1.5rem;
+            background: #f0fff4;
+            border-left: 4px solid #48bb78;
+            border-radius: 8px;
+        }
+        .model-answer h4 { color: #2f855a; margin-bottom: 0.5rem; }
+        .model-answer p { color: #276749; font-size: 0.95rem; }
+
+        .btn-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6); }
+        .btn-secondary { background: white; color: #667eea; border: 2px solid #667eea; }
+        .btn-secondary:hover { background: #667eea; color: white; }
+
+        .result-panel {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            border: 2px solid #667eea;
+        }
+        .result-panel h2 { color: #667eea; margin-bottom: 1rem; }
+        .final-score { font-size: 3rem; font-weight: bold; color: #764ba2; }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #718096;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-card h1 { font-size: 1.5rem; }
+            .options { margin-left: 0; }
+            .question-header { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <a href="1.html">← Kembali ke Bab 1</a>
+        <a href="index.html">📚 Daftar Isi</a>
+    </div>
+
+    <div class="container">
+        <div class="header-card">
+            <div class="badge">UJI FORMATIF · PKN KELAS 9</div>
+            <h1>Hubungan Pancasila dengan UUD NRI Tahun 1945, Bhinneka Tunggal Ika, dan NKRI</h1>
+            <p class="subtitle">Materi: Dasar negara, konstitusi, semboyan persatuan, bentuk negara kesatuan, dan semangat Pancasila dalam kehidupan bernegara</p>
+            
+            <div class="score-dashboard">
+                <div class="score-item">
+                    <div class="label">📋 Skor PG</div>
+                    <div class="value" id="scorePG">0</div>
+                </div>
+                <div class="score-item">
+                    <div class="label">✍️ Skor Essay</div>
+                    <div class="value" id="scoreEssay">0</div>
+                </div>
+                <div class="score-item">
+                    <div class="label">🏆 Skor Akhir</div>
+                    <div class="value" id="scoreTotal">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="identity-form">
+            <h3>📋 Identitas Siswa</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nama Lengkap *</label>
+                    <input type="text" id="studentName" placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label>NIS *</label>
+                    <input type="text" id="studentNIS" placeholder="Masukkan NIS">
+                </div>
+                <div class="form-group">
+                    <label>Kelas *</label>
+                    <select id="studentClass">
+                        <option value="">Pilih Kelas</option>
+                        <option>9A</option>
+                        <option>9B</option>
+                        <option>9C</option>
+                        <option>9D</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Ujian</label>
+                    <input type="date" id="examDate">
+                </div>
+            </div>
+            <p style="margin-top: 1rem; color: #e53e3e; font-size: 0.9rem;">⚠️ Harap isi Nama, NIS, dan Kelas sebelum mengerjakan!</p>
+        </div>
+
+        <div class="section-title">
+            <span> Bagian A: Pilihan Ganda</span>
+            <span style="font-size: 0.9rem;">10 soal × 10 poin = 100</span>
+        </div>
+
+        <form id="quizForm">
+            <!-- Soal 1 -->
+            <div class="question-card" data-answer="B">
+                <div class="question-header">
+                    <div class="q-number">1</div>
+                    <div class="q-text">Pancasila sebagai dasar negara berarti Pancasila menjadi…</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q1" value="A"> A. Lambang negara Republik Indonesia</label>
+                    <label class="option-label"><input type="radio" name="q1" value="B"> B. Sumber dari segala sumber hukum negara</label>
+                    <label class="option-label"><input type="radio" name="q1" value="C"> C. Semboyan persatuan bangsa</label>
+                    <label class="option-label"><input type="radio" name="q1" value="D"> D. Alat pemersatu suku bangsa</label>
+                </div>
+            </div>
+
+            <!-- Soal 2 -->
+            <div class="question-card" data-answer="C">
+                <div class="question-header">
+                    <div class="q-number">2</div>
+                    <div class="q-text">UUD NRI Tahun 1945 merupakan…</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q2" value="A"> A. Hukum tidak tertulis</label>
+                    <label class="option-label"><input type="radio" name="q2" value="B"> B. Konvensi ketatanegaraan</label>
+                    <label class="option-label"><input type="radio" name="q2" value="C"> C. Konstitusi tertulis negara Indonesia</label>
+                    <label class="option-label"><input type="radio" name="q2" value="D"> D. Peraturan daerah</label>
+                </div>
+            </div>
+
+            <!-- Soal 3 -->
+            <div class="question-card" data-answer="A">
+                <div class="question-header">
+                    <div class="q-number">3</div>
+                    <div class="q-text">Hubungan antara Pancasila dan UUD NRI Tahun 1945 adalah…</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q3" value="A"> A. Pancasila sebagai dasar negara, UUD 1945 sebagai konstitusi yangjabarkan nilai Pancasila</label>
+                    <label class="option-label"><input type="radio" name="q3" value="B"> B. UUD 1945 lebih tinggi dari Pancasila</label>
+                    <label class="option-label"><input type="radio" name="q3" value="C"> C. Pancasila dan UUD 1945 tidak berhubungan</label>
+                    <label class="option-label"><input type="radio" name="q3" value="D"> D. UUD 1945 menghapuskan Pancasila</label>
+                </div>
+            </div>
+
+            <!-- Soal 4 -->
+            <div class="question-card" data-answer="D">
+                <div class="question-header">
+                    <div class="q-number">4</div>
+                    <div class="q-text">Bhinneka Tunggal Ika berasal dari kitab…</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q4" value="A"> A. Negarakertagama</label>
+                    <label class="option-label"><input type="radio" name="q4" value="B"> B. Sutasoma</label>
+                    <label class="option-label"><input type="radio" name="q4" value="C"> C. Pararaton</label>
+                    <label class="option-label"><input type="radio" name="q4" value="D"> D. Sutasoma karya Mpu Tantular</label>
+                </div>
+            </div>
+
+            <!-- Soal 5 -->
+            <div class="question-card" data-answer="B">
+                <div class="question-header">
+                    <div class="q-number">5</div>
+                    <div class="q-text">Arti Bhinneka Tunggal Ika adalah…</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q5" value="A"> A. Bersatu kita teguh, bercerai kita runtuh</label>
+                    <label class="option-label"><input type="radio" name="q5" value="B"> B. Berbeda-beda tetapi tetap satu</label>
+                    <label class="option-label"><input type="radio" name="q5" value="C"> C. Satu nusa, satu bangsa, satu bahasa</label>
+                    <label class="option-label"><input type="radio" name="q5" value="D"> D. Persatuan dalam perbedaan</label>
+                </div>
+            </div>
+
+            <!-- Soal 6 -->
+            <div class="question-card" data-answer="C">
+                <div class="question-header">
+                    <div class="q-number">6</div>
+                    <div class="q-text">NKRI singkatan dari…</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q6" value="A"> A. Negara Kesatuan Rakyat Indonesia</label>
+                    <label class="option-label"><input type="radio" name="q6" value="B"> B. Negara Kebangsaan Republik Indonesia</label>
+                    <label class="option-label"><input type="radio" name="q6" value="C"> C. Negara Kesatuan Republik Indonesia</label>
+                    <label class="option-label"><input type="radio" name="q6" value="D"> D. Negara Kepulauan Republik Indonesia</label>
+                </div>
+            </div>
+
+            <!-- Soal 7 -->
+            <div class="question-card" data-answer="A">
+                <div class="question-header">
+                    <div class="q-number">7</div>
+                    <div class="q-text">Sila pertama Pancasila "Ketuhanan Yang Maha Esa" mencerminkan bahwa Indonesia adalah negara…</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q7" value="A"> A. Berketuhanan yang menghargai keberagaman agama</label>
+                    <label class="option-label"><input type="radio" name="q7" value="B"> B. Berdasarkan satu agama tertentu</label>
+                    <label class="option-label"><input type="radio" name="q7" value="C"> C. Sekuler yang memisahkan agama dan negara</label>
+                    <label class="option-label"><input type="radio" name="q7" value="D"> D. Teokrasi yang dipimpin pemuka agama</label>
+                </div>
+            </div>
+
+            <!-- Soal 8 -->
+            <div class="question-card" data-answer="D">
+                <div class="question-header">
+                    <div class="q-number">8</div>
+                    <div class="q-text">Contoh penerapan Bhinneka Tunggal Ika dalam kehidupan sehari-hari adalah…</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q8" value="A"> A. Hanya berteman dengan suku yang sama</label>
+                    <label class="option-label"><input type="radio" name="q8" value="B"> B. Mengutamakan kepentingan golongan</label>
+                    <label class="option-label"><input type="radio" name="q8" value="C"> C. Menolak budaya daerah lain</label>
+                    <label class="option-label"><input type="radio" name="q8" value="D"> D. Saling menghormati antar suku, agama, dan budaya</label>
+                </div>
+            </div>
+
+            <!-- Soal 9 -->
+            <div class="question-card" data-answer="B">
+                <div class="question-header">
+                    <div class="q-number">9</div>
+                    <div class="q-text">Pancasila sebagai ideologi terbuka berarti…</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q9" value="A"> A. Nilai dasar Pancasila dapat diubah sewaktu-waktu</label>
+                    <label class="option-label"><input type="radio" name="q9" value="B"> B. Pancasila dapat menyesuaikan dengan perkembangan zaman tanpa mengubah nilai dasar</label>
+                    <label class="option-label"><input type="radio" name="q9" value="C"> C. Pancasila hanya berlaku untuk generasi tertentu</label>
+                    <label class="option-label"><input type="radio" name="q9" value="D"> D. Pancasila dapat diganti dengan ideologi lain</label>
+                </div>
+            </div>
+
+            <!-- Soal 10 -->
+            <div class="question-card" data-answer="C">
+                <div class="question-header">
+                    <div class="q-number">10</div>
+                    <div class="q-text">Semangat Pancasila dalam kehidupan bernegara tercermin dari sikap…</div>
+                </div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q10" value="A"> A. Mementingkan diri sendiri</label>
+                    <label class="option-label"><input type="radio" name="q10" value="B"> B. Tidak peduli dengan lingkungan</label>
+                    <label class="option-label"><input type="radio" name="q10" value="C"> C. Gotong royong, musyawarah, dan keadilan sosial</label>
+                    <label class="option-label"><input type="radio" name="q10" value="D"> D. Mengutamakan kepentingan pribadi di atas kepentingan umum</label>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <span>✍️ Bagian B: Essay</span>
+                <span style="font-size: 0.9rem;">5 soal × 20 poin = 100</span>
+            </div>
+
+            <!-- Essay 1 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="q-number">1</div>
+                    <div class="q-text">Jelaskan hubungan antara Pancasila sebagai dasar negara dengan UUD NRI Tahun 1945 sebagai konstitusi! Berikan contoh konkret bagaimana nilai Pancasila dijabarkan dalam UUD 1945!</div>
+                </div>
+                <textarea class="essay-textarea" id="essay1" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count"><span id="wc1">0</span> kata</div>
+                <div class="model-answer" id="ma1">
+                    <h4>📖 Kunci Jawaban:</h4>
+                    <p><strong>Pancasila</strong> adalah dasar negara dan sumber dari segala sumber hukum. <strong>UUD NRI Tahun 1945</strong> adalah konstitusi tertulis yang menjabarkan nilai-nilai Pancasila ke dalam pasal-pasal hukum.<br><br>
+                    <strong>Contoh:</strong> Sila ke-2 (Kemanusiaan yang Adil dan Beradab) dijabarkan dalam Pasal 28A-28J tentang Hak Asasi Manusia. Sila ke-4 (Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan) dijabarkan dalam Pasal 1 ayat 2 tentang kedaulatan rakyat dan sistem demokrasi.</p>
+                </div>
+            </div>
+
+            <!-- Essay 2 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="q-number">2</div>
+                    <div class="q-text">Apa makna Bhinneka Tunggal Ika bagi bangsa Indonesia? Jelaskan bagaimana semboyan ini dapat memperkuat persatuan dalam keberagaman!</div>
+                </div>
+                <textarea class="essay-textarea" id="essay2" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count"><span id="wc2">0</span> kata</div>
+                <div class="model-answer" id="ma2">
+                    <h4>📖 Kunci Jawaban:</h4>
+                    <p><strong>Makna Bhinneka Tunggal Ika:</strong> "Berbeda-beda tetapi tetap satu" - mengakui dan menghargai keberagaman suku, agama, ras, dan budaya, namun tetap bersatu sebagai bangsa Indonesia.<br><br>
+                    <strong>Memperkuat persatuan:</strong> Semboyan ini mengajarkan toleransi, saling menghormati, dan menerima perbedaan sebagai kekayaan bangsa. Dengan memahami Bhinneka Tunggal Ika, masyarakat dapat hidup berdampingan secara damai, bekerja sama membangun negara, dan menjaga keutuhan NKRI despite perbedaan yang ada.</p>
+                </div>
+            </div>
+
+            <!-- Essay 3 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="q-number">3</div>
+                    <div class="q-text">Jelaskan mengapa Indonesia memilih bentuk Negara Kesatuan (NKRI) dan bukan negara federasi! Sebutkan minimal 3 alasan!</div>
+                </div>
+                <textarea class="essay-textarea" id="essay3" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count"><span id="wc3">0</span> kata</div>
+                <div class="model-answer" id="ma3">
+                    <h4> Kunci Jawaban:</h4>
+                    <p><strong>Alasan Indonesia memilih NKRI:</strong><br>
+                    1. <strong>Warisan sejarah:</strong> Indonesia telah lama memiliki tradisi kesatuan sejak zaman kerajaan-kerajaan besar (Sriwijaya, Majapahit).<br>
+                    2. <strong>Mencegah perpecahan:</strong> Negara kesatuan lebih kuat menjaga integritas wilayah yang terdiri dari ribuan pulau.<br>
+                    3. <strong>Efisiensi pemerintahan:</strong> Sistem kesatuan memudahkan koordinasi dan pembangunan nasional yang merata.<br>
+                    4. <strong>Semangat persatuan:</strong> Sesuai dengan semangat Proklamasi 1945 untuk membentuk satu negara yang utuh.</p>
+                </div>
+            </div>
+
+            <!-- Essay 4 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="q-number">4</div>
+                    <div class="q-text">Berikan 3 contoh konkret penerapan nilai-nilai Pancasila dalam kehidupan sehari-hari di sekolah dan masyarakat!</div>
+                </div>
+                <textarea class="essay-textarea" id="essay4" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count"><span id="wc4">0</span> kata</div>
+                <div class="model-answer" id="ma4">
+                    <h4> Kunci Jawaban:</h4>
+                    <p><strong>Contoh penerapan Pancasila:</strong><br>
+                    1. <strong>Sila ke-1:</strong> Menghormati teman yang berbeda agama, tidak memaksakan keyakinan, toleransi dalam beribadah.<br>
+                    2. <strong>Sila ke-2:</strong> Tidak bullying, menghargai hak orang lain, membantu teman yang kesulitan.<br>
+                    3. <strong>Sila ke-3:</strong> Mengikuti upacara bendera dengan khidmat, mencintai produk dalam negeri, menjaga nama baik bangsa.<br>
+                    4. <strong>Sila ke-4:</strong> Musyawarah dalam pengambilan keputusan kelas, menghargai pendapat orang lain.<br>
+                    5. <strong>Sila ke-5:</strong> Bersikap adil, tidak diskriminatif, berbagi dengan yang membutuhkan.</p>
+                </div>
+            </div>
+
+            <!-- Essay 5 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="q-number">5</div>
+                    <div class="q-text">Mengapa semangat Pancasila penting bagi generasi muda Indonesia di era globalisasi? Jelaskan tantangan yang dihadapi dan bagaimana cara mengatasinya!</div>
+                </div>
+                <textarea class="essay-textarea" id="essay5" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count"><span id="wc5">0</span> kata</div>
+                <div class="model-answer" id="ma5">
+                    <h4>📖 Kunci Jawaban:</h4>
+                    <p><strong>Pentingnya semangat Pancasila di era globalisasi:</strong> Globalisasi membawa pengaruh budaya asing yang dapat mengikis identitas bangsa. Pancasila menjadi filter dan pedoman bagi generasi muda untuk tetap berakar pada nilai luhur bangsa.<br><br>
+                    <strong>Tantangan:</strong> Individualisme, hedonisme, radikalisme, hoaks, dan lunturnya rasa nasionalisme.<br><br>
+                    <strong>Cara mengatasi:</strong> (1) Memahami dan menghayati nilai Pancasila, (2) Aktif dalam kegiatan positif (OSIS, Pramuka, karang taruna), (3) Bijak bermedia sosial, (4) Melestarikan budaya lokal, (5) Menunjukkan prestasi yang mengharumkan bangsa.</p>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button type="button" class="btn btn-primary" onclick="submitQuiz()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+                <button type="button" class="btn btn-secondary" onclick="resetQuiz()">🔄 MULAI ULANG</button>
+            </div>
+        </form>
+
+        <div class="result-panel" id="resultPanel">
+            <h2>🏆 Hasil Uji Formatif</h2>
+            <div class="final-score" id="finalScoreDisplay">0 / 100</div>
+            <p id="resultMessage" style="margin: 1rem 0; color: #4a5568;"></p>
+            <div class="score-dashboard" style="margin-top: 1.5rem;">
+                <div class="score-item">
+                    <div class="label">👤 Nama</div>
+                    <div class="value" id="resName" style="font-size: 1rem;">-</div>
+                </div>
+                <div class="score-item">
+                    <div class="label">🆔 NIS</div>
+                    <div class="value" id="resNIS" style="font-size: 1rem;">-</div>
+                </div>
+            </div>
+            <div class="btn-container" style="margin-top: 2rem;">
+                <button class="btn btn-secondary" onclick="window.print()">📥 UNDUH PDF (Print)</button>
+                <button class="btn btn-secondary" onclick="downloadScore()">📄 UNDUH SKOR (TXT)</button>
+                <a href="2.html" class="btn btn-primary">Lanjut ke Bab 2 →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Hildawati, S.Pd.</strong> · MTsN 6 Agam</p>
+        <p>© 2026 · PKn Kelas 9 · Hak Cipta Dilindungi</p>
+        <p>Email: hildawati.lasi@gmail.com</p>
+    </footer>
+
+    <script>
+        // Word count for essays
+        document.querySelectorAll('.essay-textarea').forEach((textarea, index) => {
+            textarea.addEventListener('input', function() {
+                const words = this.value.trim() === '' ? 0 : this.value.trim().split(/\s+/).length;
+                document.getElementById(`wc${index + 1}`).textContent = words;
+            });
+        });
+
+        // Set today's date
+        document.getElementById('examDate').valueAsDate = new Date();
+
+        function submitQuiz() {
+            const name = document.getElementById('studentName').value.trim();
+            const nis = document.getElementById('studentNIS').value.trim();
+            const kelas = document.getElementById('studentClass').value;
+
+            if (!name || !nis || !kelas) {
+                alert('⚠️ Harap lengkapi Nama Lengkap, NIS, dan Kelas terlebih dahulu!');
+                return;
+            }
+
+            let pgScore = 0;
+            const totalPG = 10;
+
+            // Check PG Answers
+            for (let i = 1; i <= totalPG; i++) {
+                const cards = document.querySelectorAll('.question-card[data-answer]');
+                const currentCard = cards[i - 1];
+                const correctAnswer = currentCard.getAttribute('data-answer');
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const options = currentCard.querySelectorAll('.option-label');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect');
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    }
+                    if (selected && input.value === selected.value && input.value !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                    input.disabled = true;
+                });
+
+                if (selected && selected.value === correctAnswer) {
+                    pgScore += 10;
+                }
+            }
+
+            // Show model answers for essay
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`ma${i}`).style.display = 'block';
+                document.getElementById(`essay${i}`).disabled = true;
+            }
+
+            // Calculate scores
+            const essayScore = 0; // Manual grading required
+            const totalScore = pgScore + essayScore;
+
+            // Update UI
+            document.getElementById('scorePG').textContent = pgScore;
+            document.getElementById('scoreEssay').textContent = essayScore + ' (Menunggu Penilaian)';
+            document.getElementById('scoreTotal').textContent = totalScore;
+            
+            document.getElementById('finalScoreDisplay').textContent = `${totalScore} / 100 (PG)`;
+            document.getElementById('resName').textContent = name;
+            document.getElementById('resNIS').textContent = nis;
+
+            let message = '';
+            if (pgScore >= 80) message = 'Masya Allah, Luar Biasa! 🌟 Pemahaman Anda tentang Pancasila dan kewarganegaraan sangat baik. Lanjutkan semangat belajar!';
+            else if (pgScore >= 70) message = 'Alhamdulillah, Bagus! 👍 Anda telah memahami sebagian besar materi. Pelajari kembali bagian yang belum tepat.';
+            else if (pgScore >= 60) message = 'Cukup Baik. 📚 Silakan baca kembali materi Bab 1 untuk memperkuat pemahaman tentang Pancasila, UUD 1945, Bhinneka Tunggal Ika, dan NKRI.';
+            else message = 'Perlu Belajar Lebih Giat.  Jangan menyerah, baca ulang materi dan coba lagi!';
+            
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultPanel').style.display = 'block';
+
+            // Scroll to result
+            document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            if (confirm('Yakin ingin mengulang ujian? Semua jawaban akan dihapus.')) {
+                document.getElementById('quizForm').reset();
+                document.querySelectorAll('.option-label').forEach(opt => opt.classList.remove('correct', 'incorrect'));
+                document.querySelectorAll('.essay-textarea').forEach(t => t.disabled = false);
+                document.querySelectorAll('.model-answer').forEach(m => m.style.display = 'none');
+                document.querySelectorAll('.question-card input[type="radio"]').forEach(r => r.disabled = false);
+                document.querySelectorAll('.word-count span').forEach(w => w.textContent = '0');
+                document.getElementById('resultPanel').style.display = 'none';
+                document.getElementById('scorePG').textContent = '0';
+                document.getElementById('scoreEssay').textContent = '0';
+                document.getElementById('scoreTotal').textContent = '0';
+                document.getElementById('examDate').valueAsDate = new Date();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function downloadScore() {
+            const name = document.getElementById('studentName').value;
+            const nis = document.getElementById('studentNIS').value;
+            const pg = document.getElementById('scorePG').textContent;
+            const date = document.getElementById('examDate').value;
+            
+            const content = `HASIL UJI FORMATIF BAB 1 - PKN KELAS 9\n========================================\nNama: ${name}\nNIS: ${nis}\nTanggal: ${date}\n\nSkor Pilihan Ganda: ${pg}/100\nSkor Essay: Menunggu Penilaian Guru\n\nMateri: Hubungan Pancasila dengan UUD NRI Tahun 1945, Bhinneka Tunggal Ika, dan NKRI\n\nTerima kasih telah mengerjakan!`;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Skor_UjiFormatif_Bab1_PKn_${name.replace(/\s+/g, '_')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
